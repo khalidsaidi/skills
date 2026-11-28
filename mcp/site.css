@@ -1,0 +1,52 @@
+:root {
+  --bg: #ffffff;
+  --text: #13201f;
+  --muted: #4b5f5d;
+  --accent: #0f766e;
+  --accent-text: #ffffff;
+  --soft: #f0fdfa;
+  --border: #d4e4e2;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #111817;
+    --text: #e6efee;
+    --muted: #a4b7b5;
+    --accent: #2dd4bf;
+    --accent-text: #062b28;
+    --soft: #172423;
+    --border: #2a3b39;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+a { color: var(--accent); }
+.top, main, footer { max-width: 760px; margin: 0 auto; padding: 0 16px; }
+.top { display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center; padding-top: 20px; }
+.brand { display: flex; gap: 10px; align-items: center; color: var(--text); font-weight: 600; text-decoration: none; }
+nav { display: flex; gap: 16px; }
+nav a { color: var(--muted); text-decoration: none; }
+nav a:hover { color: var(--accent); }
+.hero { padding: 48px 0 16px; }
+h1 { font-size: 2.2rem; line-height: 1.2; margin: 16px 0 8px; }
+h2 { font-size: 1.3rem; margin: 40px 0 12px; }
+h3 { font-size: 1.05rem; margin: 0 0 4px; }
+.lead { font-size: 1.15rem; color: var(--muted); max-width: 60ch; }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+.button { background: var(--accent); color: var(--accent-text); padding: 10px 18px; border-radius: 10px; text-decoration: none; font-weight: 600; }
+.button.secondary { background: transparent; color: var(--accent); border: 1px solid var(--accent); }
+.cards { list-style: none; padding: 0; display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+.cards li { background: var(--soft); border: 1px solid var(--border); border-radius: 12px; padding: 16px; }
+.cards p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+.prompts { padding-left: 20px; color: var(--muted); }
+.plain { padding-left: 20px; }
+code { background: var(--soft); border: 1px solid var(--border); border-radius: 6px; padding: 1px 6px; font-size: 0.9em; overflow-wrap: anywhere; }
+.note { margin-top: 40px; color: var(--muted); font-size: 0.9rem; border-top: 1px solid var(--border); padding-top: 16px; }
+.doc h1 { font-size: 1.9rem; margin-top: 40px; }
+.doc .updated { color: var(--muted); }
+footer { color: var(--muted); font-size: 0.9rem; padding-top: 24px; padding-bottom: 40px; }
