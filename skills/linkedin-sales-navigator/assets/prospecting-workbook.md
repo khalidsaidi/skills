@@ -1,6 +1,6 @@
 # Prospecting evidence workbook
 
-Replace placeholders with observed evidence. Remove unused sections only when irrelevant to the task. Use “not checked,” “none visible” and “unavailable” distinctly. This is an agent working document, not a native Sales Navigator export or scoring system.
+Replace placeholders with what the user shares from Sales Navigator and what public sources show. The user runs every search and sends every message. Remove unused sections only when irrelevant to the task. Use “not checked,” “none visible” and “unavailable” distinctly. This is an agent working document, not a native Sales Navigator export or scoring system.
 
 ## Brief
 
@@ -16,7 +16,7 @@ Replace placeholders with observed evidence. Remove unused sections only when ir
 
 ## Capability record
 
-| Feature | Used / available but unused / unavailable / unchecked | Observed evidence or reason |
+| Feature | Available on the user's plan / unavailable / unknown | What the user reported |
 | --- | --- | --- |
 | Relevant account/lead search | | |
 | Personas / Relationship Explorer | | |
@@ -30,10 +30,10 @@ Replace placeholders with observed evidence. Remove unused sections only when ir
 Record one entry per substantive pass, including baseline and comparison.
 
 - Pass ID and purpose:
-- Native URL and date:
+- Date the user ran it:
 - Exact include/exclude filters; keywords; persona:
 - Observed count and any automatic query changes:
-- Results actually inspected (pages/range/count):
+- Results the user shared (pages/range/count):
 - Retained account/lead identities and discovery origins:
 - Rejected identities and reasons:
 - Coverage limits or justified stopping point:
@@ -64,6 +64,6 @@ Record one entry per substantive pass, including baseline and comparison.
 - Universe searched and alternatives compared:
 - Ranked selection, meaningful exclusions and reasons:
 - Remaining unknowns and provisional records:
-- Native features actually used and their contribution:
-- Verified saved artifacts or retained local criteria:
-- Credits actually used; next action requiring approval:
+- Sales Navigator features the user reported using:
+- Searches and lists the user saved, or criteria kept here:
+- Expected credit use for the drafts; next steps for the user:

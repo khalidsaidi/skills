@@ -21,7 +21,7 @@ Account IQ and Lead IQ are documented for Core, Advanced and Advanced Plus, but 
 
 ## Lead and account search
 
-For an execution request to discover or rank prospects, first follow [the prospecting workflow](prospecting-workflow.md) and retain its evidence record. The sections here describe product behavior; the workflow adds explicitly labeled agent execution requirements. Exact-name lookups verify supplied targets but do not establish that the strongest matches were discovered.
+To plan or rank prospects, follow [the prospecting workflow](prospecting-workflow.md) and keep its record. The user runs the searches and sends every message. The sections here describe product behavior; the workflow adds labeled planning guidance. Exact-name lookups verify supplied targets but do not establish that the strongest matches were discovered.
 
 Lead filters documented by LinkedIn include current and past company, company size and type, headquarters, function, current and past title, seniority, tenure, geography, industry, profile language, experience, groups and school. Other filters include relationship and shared experiences, previous interactions, saved lead and account lists, recent job changes and recent posting. Some buyer-intent and CRM filters depend on a higher plan. Person location and company headquarters location are separate filters.
 

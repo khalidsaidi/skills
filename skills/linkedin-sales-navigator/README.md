@@ -29,7 +29,7 @@ npx skills add khalidsaidi/skills --skill linkedin-sales-navigator
 
 - **Scripts:** none. The skill is made up of instruction and note files.
 - **Data:** the skill sends nothing itself. Its prospecting workflow can have your agent record prospects' names, roles and related evidence in a workbook wherever it saves its work. See [PRIVACY.md](PRIVACY.md).
-- **LinkedIn account:** the skill doesn't include a browser or LinkedIn connection, and it never sends messages, InMail, invitations or introduction requests from your account. It drafts them for you to send yourself in Sales Navigator.
+- **LinkedIn account:** the skill never signs in to or operates your Sales Navigator or LinkedIn account, and never sends anything from it. It plans searches and drafts messages; you run the searches and send the messages yourself.
 - **External links:** the notes link to LinkedIn and vendor documentation. They're reference material, and the agent may open them to check current details if it has web access.
 
 ## Support
