@@ -43,7 +43,7 @@ function createServer() {
     {
       title: "Search Sales Navigator notes",
       description:
-        "Use when someone asks how a Sales Navigator feature, plan, integration, admin setting or billing process works. Searches paraphrased notes on the public help articles and returns matches with source links." + SCOPE,
+        "Searches paraphrased notes on Sales Navigator public help articles about how features, plans, integrations, admin settings and billing work, and returns matches with source links." + SCOPE,
       inputSchema: {
         query: z.string().min(1).max(200).describe("Keywords, an article title or an article ID"),
         limit: z.number().int().min(1).max(20).default(5).describe("Maximum results to return"),
@@ -59,7 +59,7 @@ function createServer() {
     {
       title: "Read a Sales Navigator note",
       description:
-        "Use after search_notes to read the complete note for one article before answering. Takes an article ID such as a168061." + SCOPE,
+        "Returns the complete note for one help article, given its article ID such as a168061." + SCOPE,
       inputSchema: {
         article_id: z.string().regex(/^[aA]\d+$/).describe("Article ID, such as a168061"),
       },
@@ -89,7 +89,7 @@ function createServer() {
     {
       title: "List Sales Navigator topics",
       description:
-        "Use when someone wants to see what the notes cover. Returns each topic and its number of notes." + SCOPE,
+        "Lists the topics the notes cover and the number of notes in each." + SCOPE,
       inputSchema: {},
       outputSchema: {
         total_notes: z.number(),
@@ -105,7 +105,7 @@ function createServer() {
     {
       title: "Check a Sales Navigator Boolean query",
       description:
-        "Use before someone runs a Boolean search in Sales Navigator. Checks operators, quotes and parentheses against LinkedIn's documented syntax, and returns any issues and a corrected query." + SCOPE,
+        "Checks a Sales Navigator Boolean search against LinkedIn's documented syntax, and returns any issues and a corrected query." + SCOPE,
       inputSchema: {
         query: z.string().min(1).max(2000).describe("The Boolean search text to check"),
       },
