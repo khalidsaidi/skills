@@ -11,7 +11,7 @@ Replace placeholders with observed evidence. Remove unused sections only when ir
 - Geography meaning (company HQ / contact location / market):
 - Exploratory assumptions and preferences:
 - Desired accounts/contacts; paid-message ceiling:
-- Authorized actions; send approval state:
+- Authorized actions (research and lists only; the user sends all outreach):
 - Account plan and date inspected:
 
 ## Capability record
@@ -57,8 +57,7 @@ Record one entry per substantive pass, including baseline and comparison.
 - Message route and eligibility evidence:
 - Draft subject/text:
 - Estimated paid credits and aggregate ceiling check:
-- Recipient/text approval: pending / approved (scope):
-- Actual send state: not sent / verified sent:
+- Handed to the user to send: yes / not yet:
 
 ## Completion record
 

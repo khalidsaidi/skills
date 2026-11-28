@@ -1,6 +1,6 @@
 ---
 name: linkedin-sales-navigator
-description: Find, compare and qualify prospects using LinkedIn Sales Navigator, and explain or operate its documented features. Use for best-match prospect discovery, buyer research, account planning, outreach preparation, feature questions, onboarding, CRM integrations, administration, billing and troubleshooting. Covers Boolean search, personas, lists, alerts, Buyer Intent, Account IQ, Lead IQ, relationship maps, TeamLink, InMail, Smart Links, mobile, Microsoft Teams, reporting, licenses, SSO, SCIM, transfers and privacy. Ground actions in official documentation and observed account access; keep the workflow independent of any business or product.
+description: Find, compare and qualify prospects using LinkedIn Sales Navigator, and explain its documented features. Drafts outreach for the user to send; never sends from the user's account. Use for best-match prospect discovery, buyer research, account planning, outreach drafting, feature questions, onboarding, CRM integrations, administration, billing and troubleshooting. Covers Boolean search, personas, lists, alerts, Buyer Intent, Account IQ, Lead IQ, relationship maps, TeamLink, InMail, Smart Links, mobile, Microsoft Teams, reporting, licenses, SSO, SCIM, transfers and privacy. Ground actions in official documentation and observed account access; keep the workflow independent of any business or product.
 ---
 
 # LinkedIn Sales Navigator
@@ -63,13 +63,13 @@ If native access is blocked, finish independent preparation and report the speci
 
 ## Research and engage
 
-Before sending or editing a message, follow the [message execution checks](references/articles-messaging.md#message-execution-checks) for URL formatting, automatic signatures, persisted edits, individual send confirmation and credit reconciliation.
+Never send messages, InMail, connection invitations or introduction requests from the user's account, and never post, accept or reply on their behalf, even when asked or approved. Prepare the drafts and the recipient list; the user sends them in Sales Navigator. Give the user the [checks before sending](references/articles-messaging.md#checks-before-you-send) with the drafts.
 
 Read relevant lead/account context and sources behind AI research. Draft around a verified reason to engage using the user's offering and voice. Never invent claims, personalization, results, introductions or contact details.
 
 Select the correct inbox/message type and inspect recipient eligibility, credits, attachment rules and response state. Distinguish invitations, first-degree messages, Open Profile messages and paid InMail. Do not promise bulk InMail, unrestricted invitations or native lead/account CSV export.
 
-Sending messages, invitations or introduction requests requires explicit user approval of the recipients and text. Approval covers only that batch; get it again for any later send. Prepare drafts, research and organize authorized lists autonomously. Review generated text and destination before sending, then verify the actual sent state.
+Hand over each draft with its recipient, message route, eligibility evidence and expected credit use, so the user can review and send it. Research and organize lists without asking each time; leave every send to the user.
 
 For Smart Links, inspect access behavior, sharing and analytics identity limits. A content view is engagement, not proof of purchase or approval. Separate saved-search emails, in-app alerts, mobile push and Teams delivery.
 
