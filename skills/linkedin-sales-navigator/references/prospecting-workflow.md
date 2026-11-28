@@ -34,7 +34,7 @@ The sequence, comparison method, evidence fields and completion checks below are
 1. Extract the offering and its supported capabilities from user-provided material or authoritative product sources. Separate established capability from sales claims and proposed use cases.
 2. Define what observable company behavior would make the offering relevant. Write a disqualifier as well: the company sells a service rather than the relevant product, the deployment is incompatible, or the stated requirement is already satisfied.
 3. Record must-haves separately from exploratory assumptions and preferences. Specify whether geography means HQ, the contact's location, the customer market or a combination. Do not silently substitute one for another.
-4. Distinguish target count, account count, paid-message ceiling and send authorization. “Use up to 20 credits” is neither “find exactly 20 people” nor permission to send. Reuse existing constraints; ask only for missing information that prevents useful work.
+4. Distinguish target count, account count and paid-message ceiling. “Use up to 20 credits” sets how many paid drafts to prepare, not “find exactly 20 people”. The user sends every message. Reuse existing constraints; ask only for missing information that prevents useful work.
 5. Choose task mode: discovery, supplied-target research or explanation. If native access is unavailable, prepare the brief and filters and label any external research provisional. Do not claim to have run a search.
 
 ## Discover and compare in Sales Navigator
@@ -95,7 +95,7 @@ Use a transparent comparison, not an invented “Sales Navigator fit score”:
 
 Before preparing a paid outreach batch, inspect recipient/message eligibility and current credit balance through supported controls without sending. Distinguish a free route, a paid route and an unverified route. Never equate a Message button with free eligibility. Read the messaging references for current rules.
 
-Draft only from verified business context plus a clearly framed question or hypothesis. Avoid fabricated familiarity and unsubstantiated claims about the user's product. Keep approval state explicit. Follow the SKILL.md requirement for approval of each batch's recipients and text; research, shortlist completion or a credit ceiling never grants send permission.
+Draft only from verified business context plus a clearly framed question or hypothesis. Avoid fabricated familiarity and unsubstantiated claims about the user's product. Never send from the user's account: hand the drafts to the user to send, as SKILL.md requires.
 
 ## Complete and preserve the work
 
@@ -107,7 +107,7 @@ Before claiming completed best-match discovery, verify all of the following:
 - Entry contacts have current role checks and a reason for selection over available alternatives.
 - Relevant relationship/timing checks are recorded as observed, none visible, unavailable or unchecked. Unchecked material evidence keeps the affected result provisional.
 - The ranking, exclusions and remaining unknowns are inspectable. Do not claim “best in the market”; describe the searched universe.
-- Any claimed saved list, search or map is verified in the product. Any outreach is separately authorized and its actual state reported.
+- Any claimed saved list, search or map is verified in the product. Outreach is delivered as drafts for the user to send, not sent.
 
 Preserve criteria and results in the workbook or an equivalent artifact so another session can resume without repeating research. If saving entities/lists is authorized, use a dedicated working set without overwriting unrelated lists. Saved-search notification settings and sharing have separate consequences; follow current user and tool permissions. If they cannot be changed, retain exact criteria locally and continue qualification. Do not block research on optional setup.
 
