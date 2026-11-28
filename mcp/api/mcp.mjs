@@ -3,7 +3,19 @@ import { StreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/
 import { z } from "zod";
 import { checkBooleanQuery, getNote, listTopics, searchNotes } from "../lib/tools.mjs";
 
-const readOnly = { readOnlyHint: true, destructiveHint: false, openWorldHint: false };
+// Every tool only reads the bundled notes, so all hints are stated explicitly. The title is
+// repeated inside the annotations because some directories read it there.
+const readOnly = (title) => ({
+  title,
+  readOnlyHint: true,
+  destructiveHint: false,
+  idempotentHint: true,
+  openWorldHint: false,
+});
+
+// Added to every tool description, so each one says what the guide covers and what it doesn't touch.
+const SCOPE =
+  " Covers Sales Navigator search and filters, lists, alerts, InMail and messaging, CRM integrations, SSO and SCIM, licenses, billing and troubleshooting, from 421 notes on its public help articles dated 2026-11-05. It reads only these bundled notes and doesn't access LinkedIn or the user's account.";
 const result = (data) => ({
   content: [{ type: "text", text: JSON.stringify(data) }],
   structuredContent: data,
@@ -11,10 +23,10 @@ const result = (data) => ({
 
 function createServer() {
   const server = new McpServer(
-    { name: "linkedin-sales-navigator", version: "1.0.0" },
+    { name: "guide-for-sales-navigator", title: "Guide for Sales Navigator", version: "1.1.0" },
     {
       instructions:
-        "Independent, dated notes on LinkedIn Sales Navigator's public help articles, not affiliated with LinkedIn. This server doesn't access LinkedIn or any account. Cite each note's source_url and check current documentation for details that may have changed.",
+        "Guide for Sales Navigator: an independent guide to LinkedIn Sales Navigator, built from 421 paraphrased notes on its public help articles, dated 2026-11-05. Not affiliated with or endorsed by LinkedIn. It reads only these notes and doesn't access LinkedIn or any account. Use search_notes, then get_note to read a note in full, and cite its source_url. Use check_boolean_query before someone runs a Boolean search. Check current LinkedIn documentation for details that may have changed.",
     },
   );
 
@@ -31,13 +43,13 @@ function createServer() {
     {
       title: "Search Sales Navigator notes",
       description:
-        "Use when someone asks how a Sales Navigator feature, plan, integration, admin setting or billing process works. Searches paraphrased notes on the public help articles and returns matches with source links.",
+        "Searches paraphrased notes on Sales Navigator public help articles about how features, plans, integrations, admin settings and billing work, and returns matches with source links." + SCOPE,
       inputSchema: {
         query: z.string().min(1).max(200).describe("Keywords, an article title or an article ID"),
         limit: z.number().int().min(1).max(20).default(5).describe("Maximum results to return"),
       },
       outputSchema: { total_matches: z.number(), results: z.array(noteSummary) },
-      annotations: readOnly,
+      annotations: readOnly("Search Sales Navigator notes"),
     },
     async ({ query, limit }) => result(searchNotes(query, limit)),
   );
@@ -47,7 +59,7 @@ function createServer() {
     {
       title: "Read a Sales Navigator note",
       description:
-        "Use after search_notes to read the complete note for one article before answering. Takes an article ID such as a168061.",
+        "Returns the complete note for one help article, given its article ID such as a168061." + SCOPE,
       inputSchema: {
         article_id: z.string().regex(/^[aA]\d+$/).describe("Article ID, such as a168061"),
       },
@@ -58,7 +70,7 @@ function createServer() {
         source_url: z.string().nullable(),
         note: z.string(),
       },
-      annotations: readOnly,
+      annotations: readOnly("Read a Sales Navigator note"),
     },
     async ({ article_id }) => {
       const note = getNote(article_id);
@@ -77,13 +89,13 @@ function createServer() {
     {
       title: "List Sales Navigator topics",
       description:
-        "Use when someone wants to see what the notes cover. Returns each topic and its number of notes.",
+        "Lists the topics the notes cover and the number of notes in each." + SCOPE,
       inputSchema: {},
       outputSchema: {
         total_notes: z.number(),
         topics: z.array(z.object({ topic: z.string(), note_count: z.number() })),
       },
-      annotations: readOnly,
+      annotations: readOnly("List Sales Navigator topics"),
     },
     async () => result(listTopics()),
   );
@@ -93,7 +105,7 @@ function createServer() {
     {
       title: "Check a Sales Navigator Boolean query",
       description:
-        "Use before someone runs a Boolean search in Sales Navigator. Checks operators, quotes and parentheses against LinkedIn's documented syntax, and returns any issues and a corrected query.",
+        "Checks a Sales Navigator Boolean search against LinkedIn's documented syntax, and returns any issues and a corrected query." + SCOPE,
       inputSchema: {
         query: z.string().min(1).max(2000).describe("The Boolean search text to check"),
       },
@@ -106,7 +118,7 @@ function createServer() {
         limitations: z.string(),
         source_url: z.string(),
       },
-      annotations: readOnly,
+      annotations: readOnly("Check a Sales Navigator Boolean query"),
     },
     async ({ query }) => result(checkBooleanQuery(query)),
   );
