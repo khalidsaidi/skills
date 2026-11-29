@@ -1,19 +1,31 @@
 {
   "name": "linkedin-sales-navigator",
   "displayName": "Guide for Sales Navigator",
-  "version": "1.0.2",
+  "version": "1.1.0",
   "description": "Independent guide to LinkedIn Sales Navigator: prospecting, lists, messaging, CRM integrations, admin and billing, from paraphrased notes on its help articles. Not affiliated with LinkedIn.",
   "author": {
     "name": "Khalid Saidi",
     "url": "https://github.com/khalidsaidi"
   },
-  "homepage": "https://github.com/khalidsaidi/skills/tree/main/skills/linkedin-sales-navigator",
+  "homepage": "https://skills.khalidsaidi.com/",
   "repository": "https://github.com/khalidsaidi/skills",
   "license": "MIT",
-  "keywords": ["linkedin", "sales-navigator", "prospecting", "crm", "sales"],
+  "keywords": [
+    "linkedin",
+    "sales-navigator",
+    "prospecting",
+    "crm",
+    "sales"
+  ],
   "icon": "./assets/icon.svg",
   "documentationUrl": "https://github.com/khalidsaidi/skills/tree/main/skills/linkedin-sales-navigator",
-  "supportUrl": "https://github.com/khalidsaidi/skills/issues",
-  "privacyPolicyUrl": "https://github.com/khalidsaidi/skills/blob/main/skills/linkedin-sales-navigator/PRIVACY.md",
-  "termsOfServiceUrl": "https://github.com/khalidsaidi/skills/blob/main/LICENSE"
+  "supportUrl": "https://skills.khalidsaidi.com/support/",
+  "privacyPolicyUrl": "https://skills.khalidsaidi.com/privacy/",
+  "termsOfServiceUrl": "https://skills.khalidsaidi.com/terms/",
+  "mcpServers": {
+    "guide-for-sales-navigator": {
+      "type": "http",
+      "url": "https://skills.khalidsaidi.com/linkedin-sales-navigator/mcp"
+    }
+  }
 }
