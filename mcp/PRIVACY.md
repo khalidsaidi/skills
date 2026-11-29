@@ -16,7 +16,7 @@ The publisher doesn't intentionally store inputs. The service runs on Vercel, wh
 
 ## Other services
 
-Your AI product, and LinkedIn if your agent uses your LinkedIn account, handle your data under their own terms and privacy policies. If you use the skill's prospecting workflow, your agent may record prospects' names, roles and related evidence wherever it saves its work. That record is yours to control and is never sent to this service unless your agent includes it in a tool input.
+Your AI product handles your data under its own terms and privacy policy. The skill never signs in to or operates your LinkedIn account. If you use the skill's prospecting workflow, your agent may record prospects' names, roles and related evidence wherever it saves its work. That record is yours to control and is never sent to this service unless your agent includes it in a tool input.
 
 ## Questions
 

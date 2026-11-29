@@ -1,18 +1,22 @@
 # Privacy policy
 
-Effective 2026-11-05. This policy covers the `linkedin-sales-navigator` skill, published by Khalid Saidi.
+Effective 2026-11-28. This policy covers Guide for Sales Navigator (`linkedin-sales-navigator`), published by Khalid Saidi: its skill files and its hosted notes service. The same policy is at <https://skills.khalidsaidi.com/privacy/>.
 
-## What the skill collects
+## What the hosted service receives
 
-Nothing. The skill is a set of instruction and note files. It has no servers, analytics, tracking or accounts, and the publisher receives no data from your use of it.
+When your AI product uses one of the guide's tools, the service receives that tool's input: your search text, an article ID or a Boolean query. It may also receive standard request details such as an IP address from your AI provider. Inputs are used only to return the result. The service has no accounts, doesn't connect to LinkedIn, and doesn't store inputs in a database, sell them, or use them for advertising or training. It runs on Vercel, which may keep short-lived operational logs.
+
+## The skill files
+
+The skill files collect nothing. They never sign in to or operate your LinkedIn or Sales Navigator account.
 
 ## Prospect information
 
-The prospecting workflow has your agent read people's LinkedIn profiles and may record their names, roles and related evidence in a workbook. The workbook is kept wherever your agent saves its work, never by the publisher. You control that record, and you are responsible for handling it lawfully and deleting it when you no longer need it.
+The prospecting workflow can have your assistant record names, roles and related evidence about prospects you share, in a workbook wherever it saves its work. That record stays with you and isn't sent to the publisher. You're responsible for handling it lawfully and deleting it when you no longer need it.
 
 ## Other services
 
-The AI product running the skill, and LinkedIn if your agent uses your LinkedIn account, handle your data under their own terms and privacy policies. The skill doesn't change those terms. Your prompts and anything the agent reads go to those services, not to the publisher.
+Your AI product handles your prompts under its own terms and privacy policy.
 
 ## Questions
 
