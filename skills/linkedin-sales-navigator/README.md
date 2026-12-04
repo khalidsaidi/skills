@@ -10,7 +10,7 @@ In Claude Code:
 
 ```
 /plugin marketplace add khalidsaidi/skills
-/plugin install linkedin-sales-navigator@khalidsaidi-skills
+/plugin install sales-nav@khalidsaidi-skills
 ```
 
 With the `skills` CLI:

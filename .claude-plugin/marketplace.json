@@ -48,7 +48,7 @@
       ]
     },
     {
-      "name": "linkedin-sales-navigator",
+      "name": "sales-nav",
       "description": "Independent guide to LinkedIn Sales Navigator, from paraphrased notes on its help articles. Not affiliated with LinkedIn.",
       "source": "./skills/linkedin-sales-navigator"
     }
