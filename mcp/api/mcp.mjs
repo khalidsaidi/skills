@@ -1,5 +1,4 @@
-import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
-import { StreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/streamableHttp.js";
+import { createMcpHandler, McpServer } from "@modelcontextprotocol/server";
 import { z } from "zod";
 import { checkBooleanQuery, getNote, listTopics, searchNotes } from "../lib/tools.mjs";
 
@@ -23,8 +22,9 @@ const result = (data) => ({
 
 function createServer() {
   const server = new McpServer(
-    { name: "guide-for-sales-navigator", title: "Guide for Sales Navigator", version: "1.1.0" },
+    { name: "guide-for-sales-navigator", title: "Guide for Sales Navigator", version: "2.0.0" },
     {
+      capabilities: { tools: { listChanged: false } },
       instructions:
         "Guide for Sales Navigator: an independent guide to LinkedIn Sales Navigator, built from 421 paraphrased notes on its public help articles, dated 2026-11-05. Not affiliated with or endorsed by LinkedIn. It reads only these notes and doesn't access LinkedIn or any account. Use search_notes, then get_note to read a note in full, and cite its source_url. Use check_boolean_query before someone runs a Boolean search. Check current LinkedIn documentation for details that may have changed.",
     },
@@ -44,11 +44,11 @@ function createServer() {
       title: "Search Sales Navigator notes",
       description:
         "Searches paraphrased notes on Sales Navigator public help articles about how features, plans, integrations, admin settings and billing work, and returns matches with source links." + SCOPE,
-      inputSchema: {
+      inputSchema: z.object({
         query: z.string().min(1).max(200).describe("Keywords, an article title or an article ID"),
         limit: z.number().int().min(1).max(20).default(5).describe("Maximum results to return"),
-      },
-      outputSchema: { total_matches: z.number(), results: z.array(noteSummary) },
+      }),
+      outputSchema: z.object({ total_matches: z.number(), results: z.array(noteSummary) }),
       annotations: readOnly("Search Sales Navigator notes"),
     },
     async ({ query, limit }) => result(searchNotes(query, limit)),
@@ -60,16 +60,16 @@ function createServer() {
       title: "Read a Sales Navigator note",
       description:
         "Returns the complete note for one help article, given its article ID such as a168061." + SCOPE,
-      inputSchema: {
+      inputSchema: z.object({
         article_id: z.string().regex(/^[aA]\d+$/).describe("Article ID, such as a168061"),
-      },
-      outputSchema: {
+      }),
+      outputSchema: z.object({
         article_id: z.string(),
         title: z.string(),
         topic: z.string(),
         source_url: z.string().nullable(),
         note: z.string(),
-      },
+      }),
       annotations: readOnly("Read a Sales Navigator note"),
     },
     async ({ article_id }) => {
@@ -90,11 +90,11 @@ function createServer() {
       title: "List Sales Navigator topics",
       description:
         "Lists the topics the notes cover and the number of notes in each." + SCOPE,
-      inputSchema: {},
-      outputSchema: {
+      inputSchema: z.object({}),
+      outputSchema: z.object({
         total_notes: z.number(),
         topics: z.array(z.object({ topic: z.string(), note_count: z.number() })),
-      },
+      }),
       annotations: readOnly("List Sales Navigator topics"),
     },
     async () => result(listTopics()),
@@ -106,10 +106,10 @@ function createServer() {
       title: "Check a Sales Navigator Boolean query",
       description:
         "Checks a Sales Navigator Boolean search against LinkedIn's documented syntax, and returns any issues and a corrected query." + SCOPE,
-      inputSchema: {
+      inputSchema: z.object({
         query: z.string().min(1).max(2000).describe("The Boolean search text to check"),
-      },
-      outputSchema: {
+      }),
+      outputSchema: z.object({
         valid: z.boolean(),
         normalized_query: z.string(),
         operator_count: z.number(),
@@ -117,7 +117,7 @@ function createServer() {
         rules: z.string(),
         limitations: z.string(),
         source_url: z.string(),
-      },
+      }),
       annotations: readOnly("Check a Sales Navigator Boolean query"),
     },
     async ({ query }) => result(checkBooleanQuery(query)),
@@ -126,25 +126,4 @@ function createServer() {
   return server;
 }
 
-export default async function handler(req, res) {
-  if (req.method !== "POST") {
-    res.setHeader("Allow", "POST");
-    res.status(405).json({
-      jsonrpc: "2.0",
-      error: { code: -32000, message: "Method not allowed. This server is stateless, so send POST requests." },
-      id: null,
-    });
-    return;
-  }
-  const server = createServer();
-  const transport = new StreamableHTTPServerTransport({
-    sessionIdGenerator: undefined,
-    enableJsonResponse: true,
-  });
-  res.on("close", () => {
-    transport.close();
-    server.close();
-  });
-  await server.connect(transport);
-  await transport.handleRequest(req, res, req.body);
-}
+export default createMcpHandler(createServer, { legacy: "reject" });

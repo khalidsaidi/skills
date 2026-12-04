@@ -26,7 +26,7 @@ Treat documented product behavior, information the user shares and your own judg
 
 ## Retrieve the right reference
 
-If the Guide for Sales Navigator tools are available, use `search_notes` and `get_note` to find and read notes, and `check_boolean_query` before giving the user a Boolean string. Otherwise use the files below.
+When the Guide for Sales Navigator connector is available, use `search_notes` to find notes, `get_note` to read the complete note, and `check_boolean_query` to check a Boolean string. If the connector is unavailable or the client cannot connect, use the bundled files below.
 
 Start with [documentation.md](references/documentation.md) for workflows, [article-notes.md](references/article-notes.md) for the topic map, and [source-status.md](references/source-status.md) for current-versus-historical conflicts and retrieval status. Load only the relevant topic or article sections.
 
