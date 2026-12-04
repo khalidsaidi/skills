@@ -1,8 +1,13 @@
 interface:
   display_name: Guide for Sales Navigator
-  short_description: "Plan Sales Navigator searches and compare prospects"
-  default_prompt: "Use $linkedin-sales-navigator to plan a search, compare the prospects I share, or explain a Sales Navigator setting."
+  short_description: "Find and compare prospects; manage Sales Navigator"
+  default_prompt: "Use $linkedin-sales-navigator to discover and compare suitable prospects using documented features and evidence from my account, or help with administration and integrations."
   icon_small: assets/icon.svg
   icon_large: assets/icon.svg
 policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
   allow_implicit_invocation: true
