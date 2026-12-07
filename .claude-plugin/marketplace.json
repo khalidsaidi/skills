@@ -51,6 +51,11 @@
       "name": "sales-navigator-guide-by-khalid-saidi",
       "description": "Independent guide to LinkedIn Sales Navigator, from paraphrased notes on its help articles. Not affiliated with LinkedIn.",
       "source": "./skills/linkedin-sales-navigator"
+    },
+    {
+      "name": "tldr",
+      "description": "Brief replies by default, with detail when you ask for it.",
+      "source": "./plugins/tldr"
     }
   ]
 }

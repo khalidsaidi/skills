@@ -1,0 +1,14 @@
+{
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "echo \"Lead with the answer or outcome. Use one to three sentences for ordinary replies. Keep any blocker or uncertainty that changes what the user does next. Follow the user's requested level of detail or format.\""
+          }
+        ]
+      }
+    ]
+  }
+}
