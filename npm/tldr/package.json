@@ -1,0 +1,21 @@
+{
+  "name": "@khalidsaidi/tldr",
+  "version": "0.1.0",
+  "description": "Install tldr for brief replies in Codex and Claude Code.",
+  "bin": {
+    "tldr": "install.cjs"
+  },
+  "files": ["install.cjs"],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/khalidsaidi/skills.git",
+    "directory": "npm/tldr"
+  },
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}
