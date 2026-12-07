@@ -6,8 +6,20 @@ const repository = "khalidsaidi/skills";
 const marketplace = "khalidsaidi-skills";
 const plugin = `tldr@${marketplace}`;
 const hosts = [
-  { cli: "codex", refresh: "upgrade", install: "add" },
-  { cli: "claude", refresh: "update", install: "install" },
+  {
+    cli: "codex",
+    name: "Codex",
+    refresh: "upgrade",
+    install: "add",
+    nextStep: "Open Codex and approve tldr when prompted, then send a message.",
+  },
+  {
+    cli: "claude",
+    name: "Claude Code",
+    refresh: "update",
+    install: "install",
+    nextStep: "Start a new Claude Code session and send a message.",
+  },
 ];
 
 function run(command, stdio = "inherit") {
@@ -15,7 +27,7 @@ function run(command, stdio = "inherit") {
 }
 
 let foundHost = false;
-for (const { cli, refresh, install } of hosts) {
+for (const { cli, name, refresh, install, nextStep } of hosts) {
   if (!run(`${cli} --version`, "ignore")) continue;
   foundHost = true;
 
@@ -25,10 +37,10 @@ for (const { cli, refresh, install } of hosts) {
     run(`${cli} plugin ${install} ${plugin}`);
 
   if (!installed) {
-    console.error(`Could not install tldr in ${cli}.`);
+    console.error(`Could not install tldr in ${name}.`);
     process.exitCode = 1;
-  } else if (cli === "codex") {
-    console.log("In Codex, open /hooks to review and trust the tldr hook.");
+  } else {
+    console.log(`tldr is installed in ${name}. ${nextStep}`);
   }
 }
 
