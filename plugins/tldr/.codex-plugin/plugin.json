@@ -1,5 +1,5 @@
 {
   "name": "tldr",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Brief replies by default, with detail when you ask for it."
 }

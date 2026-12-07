@@ -5,7 +5,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "echo \"Lead with the answer or outcome. Use one to three sentences for ordinary replies. Keep any blocker or uncertainty that changes what the user does next. Follow the user's requested level of detail or format.\""
+            "command": "echo \"Use no more than three sentences in your reply unless the user explicitly asks for more detail or a format that requires more space. Lead with the answer or outcome. Fit any blocker or uncertainty that affects the user's next step within the same limit.\""
           }
         ]
       }
