@@ -1,6 +1,6 @@
 # Skills
 
-26 agent skills: code review, debugging, testing, Git, releases, React, Terraform and LinkedIn Sales Navigator.
+27 agent skills for code review, debugging, testing, Git, releases, React, Terraform, browser selection and LinkedIn Sales Navigator.
 
 Each skill is a folder in [`skills/`](skills) with a `SKILL.md` file and, for automation skills, a `scripts/` folder.
 
@@ -57,7 +57,7 @@ Guidance only. These don't include scripts.
 
 ## Automation skills
 
-These include `check.sh` and `run.sh` scripts, which run in your project.
+These skills use scripts to work in your project or desktop session.
 
 If something a skill needs is missing, such as a test script or a lockfile, it says so and fails. Skills that change your project say so in their `SKILL.md`, and the two upgrade skills revert their changes if your checks fail.
 
@@ -77,6 +77,7 @@ If something a skill needs is missing, such as a test script or a lockfile, it s
 | [`run-typecheck`](skills/run-typecheck) | Runs `tsc --noEmit` |
 | [`terraform-drift-audit`](skills/terraform-drift-audit) | Runs `terraform init` and `plan`, never `apply` |
 | [`terraform-fmt-validate`](skills/terraform-fmt-validate) | Runs `terraform fmt` and `validate`, never `apply` |
+| [`use-nearby-browser`](skills/use-nearby-browser) | Selects an existing browser window near your working session before using a connector |
 
 ## Packs
 

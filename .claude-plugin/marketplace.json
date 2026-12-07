@@ -44,7 +44,8 @@
         "./skills/run-tests",
         "./skills/run-typecheck",
         "./skills/terraform-drift-audit",
-        "./skills/terraform-fmt-validate"
+        "./skills/terraform-fmt-validate",
+        "./skills/use-nearby-browser"
       ]
     },
     {
