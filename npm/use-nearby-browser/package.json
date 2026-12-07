@@ -1,0 +1,21 @@
+{
+  "name": "@khalidsaidi/use-nearby-browser",
+  "version": "0.1.0",
+  "description": "Install the use-nearby-browser skill for Codex and Claude Code.",
+  "bin": {
+    "use-nearby-browser": "install.cjs"
+  },
+  "files": ["install.cjs"],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/khalidsaidi/skills.git",
+    "directory": "npm/use-nearby-browser"
+  },
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}
