@@ -40,24 +40,22 @@ def unavailable(provider, reason):
     return {"provider": provider, "origin": None, "windows": [], "order": [], "reason": reason}
 
 
-def terminal_folder_matches(title, workdir):
-    folder = workdir.name.casefold()
-    return bool(folder and re.search(r"(?<![\w.-])" + re.escape(folder) + r"(?![\w.-])", title.casefold()))
-
-
 def native_snapshot(command, provider, caller_apps, workdir):
     desktop = json.loads(run(*command))
     desktop["provider"] = provider
     desktop["origin"] = None
     foreground = next((win for win in desktop["windows"] if win["id"] == desktop.get("foreground")), None)
+    # caller_apps come from this session's own environment (WT_SESSION, TERM_PROGRAM,
+    # VS Code's IPC hook): the foreground window being that frontend is the evidence.
+    # Window titles are not: agents and shells retitle terminals (Claude Code shows the
+    # session's topic), so a work-folder name in the title failed for the usual case.
     if (
         foreground
         and foreground["app"].casefold() in caller_apps
         and foreground.get("workspace")
-        and terminal_folder_matches(foreground["title"], workdir)
     ):
         desktop["origin"] = foreground["id"]
-        desktop["origin_evidence"] = "foreground frontend matches this session and work folder"
+        desktop["origin_evidence"] = "foreground window is the frontend this session runs in"
     return desktop
 
 
