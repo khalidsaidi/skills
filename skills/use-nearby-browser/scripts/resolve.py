@@ -179,11 +179,23 @@ def resolve(desktop, constraints, reported, now):
         return explicit_connector_choice(constraints, reported, now)
     if origin_id and not origin:
         return choose("Which window are you working from now?")
+    attached = None if explicit_window else session_route(constraints, reported)
+    if attached:
+        return {
+            "status": "selected",
+            "target": {"browser": attached.get("browser"), "profile": attached.get("profile")},
+            "origin": window_identity(origin) if origin else None,
+            "origin_evidence": desktop.get("origin_evidence"),
+            "evidence": {"provider": "connector-session", "same_workspace": None, "order": None},
+            "window": None,
+            "route": attached,
+            "tab": attached["tab"],
+            "created": now,
+        }
     if not explicit_window and (not origin or not origin.get("workspace")):
         return choose("Which open browser window should I use?")
 
-    # Session routes name no window; session_route handles them below.
-    session_reported = reported
+    # Session routes have no native window identity.
     reported = [route for route in reported if route.get("scope") != "session"]
     candidates = []
     for window in windows.values():
@@ -200,20 +212,6 @@ def resolve(desktop, constraints, reported, now):
         candidates.append((window, routes_for(window, reported, constraints)))
     if not candidates:
         return choose("Which open browser window matches the browser or profile you asked for?")
-    attached = None if explicit_window else session_route(constraints, session_reported)
-    if attached:
-        return {
-            "status": "selected",
-            "target": {"browser": attached.get("browser"), "profile": attached.get("profile")},
-            "origin": window_identity(origin) if origin else None,
-            "origin_evidence": desktop.get("origin_evidence"),
-            "evidence": {"provider": "connector-session", "same_workspace": None, "order": None},
-            "window": None,
-            "route": attached,
-            "tab": attached["tab"],
-            "created": now,
-        }
-
     order = {window_id: pos for pos, window_id in enumerate(desktop.get("order", []))}
     # Compare stacking only when the provider can place every candidate in that order.
     if any(window["id"] not in order for window, _ in candidates):
@@ -225,20 +223,25 @@ def resolve(desktop, constraints, reported, now):
         if any(route["readiness"] != "unavailable" for route in routes)
     ]
     if not eligible:
-        front = [window for window, _ in candidates if window_rank(window, origin, order) == window_rank(candidates[0][0], origin, order)]
-        if len(front) != 1 or not order or not constraints.get("connector"):
+        target, target_routes = candidates[0]
+        rank = window_rank(target, origin, order)
+        tied_windows = sum(window_rank(window, origin, order) == rank for window, _ in candidates)
+        if tied_windows != 1 or not order or not constraints.get("connector") or target_routes:
             return choose(
                 "Which of these windows is connected to the browser tool you want to use?",
                 (window for window, _ in candidates)
             )
-        # Stacking order names the window used last; connect the requested tool there.
-        target = front[0]
+        # Use the observed stacking order for a native setup handoff.
         return {
             "status": "setup",
             "target": label(target),
             "origin": window_identity(origin) if origin else None,
             "origin_evidence": desktop.get("origin_evidence"),
-            "evidence": {"provider": desktop.get("provider"), "same_workspace": True, "order": order.get(target["id"])},
+            "evidence": {
+                "provider": desktop.get("provider"),
+                "same_workspace": bool(origin and origin.get("workspace") == target.get("workspace")),
+                "order": order.get(target["id"]),
+            },
             "window": window_identity(target),
             "route": {"connector": constraints["connector"], "window": target["id"], "mode": "picker", "readiness": "setup"},
             "tab": constraints.get("tab"),
