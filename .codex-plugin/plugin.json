@@ -1,6 +1,6 @@
 {
   "name": "khalidsaidi-skills",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "27 agent skills for code review, debugging, testing, Git, releases, React, Terraform, browser selection and LinkedIn Sales Navigator.",
   "author": {
     "name": "Khalid Saidi",
