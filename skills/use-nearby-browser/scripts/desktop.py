@@ -40,7 +40,7 @@ def unavailable(provider, reason):
     return {"provider": provider, "origin": None, "windows": [], "order": [], "reason": reason}
 
 
-def native_snapshot(command, provider, caller_apps, workdir):
+def native_snapshot(command, provider, caller_apps):
     desktop = json.loads(run(*command))
     desktop["provider"] = provider
     desktop["origin"] = None
@@ -59,7 +59,7 @@ def native_snapshot(command, provider, caller_apps, workdir):
     return desktop
 
 
-def windows_snapshot(wsl, workdir):
+def windows_snapshot(wsl):
     program = (HERE / "windows.ps1").read_text(encoding="utf-8")
     encoded = base64.b64encode(program.encode("utf-16-le")).decode("ascii")
     callers = {"windowsterminal", "windowsterminalpreview"} if os.environ.get("WT_SESSION") else set()
@@ -69,11 +69,10 @@ def windows_snapshot(wsl, workdir):
         ("powershell.exe", "-NoProfile", "-NonInteractive", "-EncodedCommand", encoded),
         "wsl-win32" if wsl else "win32",
         callers,
-        workdir,
     )
 
 
-def mac_snapshot(workdir):
+def mac_snapshot():
     terminal = os.environ.get("TERM_PROGRAM")
     apps = {
         "Apple_Terminal": {"terminal"},
@@ -85,7 +84,6 @@ def mac_snapshot(workdir):
         ("/usr/bin/osascript", "-l", "JavaScript", str(HERE / "macos.js")),
         "macos",
         apps.get(terminal, set()),
-        workdir,
     )
 
 
@@ -206,8 +204,7 @@ def local_linux_snapshot(provider, windows, active, order):
     }
 
 
-def snapshot(workdir=None):
-    workdir = Path(workdir).resolve() if workdir else Path.cwd()
+def snapshot():
     provider = "desktop"
     try:
         if os.environ.get("SSH_CONNECTION") or os.environ.get("SSH_TTY"):
@@ -215,10 +212,10 @@ def snapshot(workdir=None):
         wsl = is_wsl()
         if wsl or sys.platform == "win32":
             provider = "wsl-win32" if wsl else "win32"
-            return windows_snapshot(wsl, workdir)
+            return windows_snapshot(wsl)
         if sys.platform == "darwin":
             provider = "macos"
-            return mac_snapshot(workdir)
+            return mac_snapshot()
         if os.environ.get("SWAYSOCK"):
             provider = "sway"
             return sway_snapshot()
