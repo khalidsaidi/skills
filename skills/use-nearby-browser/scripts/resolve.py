@@ -3,6 +3,8 @@
 
 import argparse
 import json
+import os
+import subprocess
 import sys
 import time
 
@@ -11,7 +13,7 @@ from desktop import snapshot
 
 
 MAX_AGE = 300
-CONSTRAINTS = ("origin", "browser", "profile", "window", "tab", "connector")
+CONSTRAINTS = ("origin", "workspace", "browser", "profile", "window", "tab", "connector")
 MODE_RANK = {"existing": 0, "exact": 1, "picker": 2}
 READINESS = {"ready", "setup", "unknown", "unavailable"}
 
@@ -96,7 +98,8 @@ def routes_for(window, reported, constraints):
 
 def route_rank(route):
     readiness = {"ready": 0, "unknown": 1, "setup": 2}
-    return readiness[route["readiness"]], MODE_RANK[route["mode"]]
+    connector = {"playwright-extension": 0, "chrome-cdp": 1, "windows-uia": 2}
+    return readiness[route["readiness"]], MODE_RANK[route["mode"]], connector.get(route["connector"], 0)
 
 
 def window_rank(window, origin, ordered):
@@ -125,11 +128,11 @@ def explicit_connector_choice(constraints, reported, now):
         and route.get("window") == constraints["window"]
         and route.get("connector") and route.get("connection") and route.get("tab")
         and all(not constraints.get(key) or constraints[key] == route.get(key)
-                for key in ("browser", "profile", "connector", "tab"))
+                for key in ("browser", "profile", "connector", "tab", "workspace", "origin"))
     ]
     if len(routes) != 1:
         return choose("Which window and tab did you select in the connector's native chooser?")
-    route = routes[0]
+    route = {**routes[0], "connector_window": routes[0].get("connector_window") or routes[0]["window"]}
     if route.get("readiness") == "unavailable":
         return choose("Which window and tab can the requested connector reach?")
     return {
@@ -148,23 +151,41 @@ def explicit_connector_choice(constraints, reported, now):
 def session_route(constraints, reported):
     """The connector's tab already attached to this agent session.
 
-    Connectors such as Claude in Chrome report their own tab and connection but no native
-    window. A tab this session already holds is the one it would act on, so it needs no
-    window match and no question; anything less than exactly one such tab still does.
+    A connector can identify its own window, tab and connection without exposing an OS
+    window handle. Reuse exactly one such binding for an otherwise unconstrained session.
     """
     routes = [
         route for route in reported
         if route.get("scope") == "session"
         and route.get("mode") == "existing"
         and route.get("readiness") == "ready"
-        and route.get("connector") and route.get("connection") and route.get("tab")
+        and all(route.get(key) for key in ("connector", "connector_window", "connection", "tab"))
         and all(not constraints.get(key) or constraints[key] == route.get(key)
                 for key in ("browser", "profile", "connector", "tab"))
     ]
     return routes[0] if len(routes) == 1 else None
 
 
+def workspace_id(name, windows):
+    if any(window.get("workspace") == name for window in windows):
+        return name
+    matches = {window["workspace"] for window in windows
+               if window.get("workspace") and (window.get("workspace_label") or "").casefold() == name.casefold()}
+    return next(iter(matches)) if len(matches) == 1 else None
+
+
+def request_context(desktop, supplied):
+    return {**desktop.get("request_context", {}), **supplied}
+
+
+def environment_context():
+    return {key: os.environ[var] for key, var in (
+        ("workspace", "NEARBY_BROWSER_WORKSPACE"), ("origin", "NEARBY_BROWSER_ORIGIN")
+    ) if os.environ.get(var)}
+
+
 def resolve(desktop, constraints, reported, now):
+    constraints = request_context(desktop, constraints)
     unknown = constraints.keys() - set(CONSTRAINTS)
     if unknown:
         raise ValueError("Unknown constraint: " + ", ".join(sorted(unknown)))
@@ -172,14 +193,21 @@ def resolve(desktop, constraints, reported, now):
     if captured is not None and not 0 <= now - captured <= MAX_AGE:
         return choose("Which browser window should I use now? The previous desktop snapshot expired.")
     windows = index(desktop)
-    origin_id = constraints.get("origin") or desktop.get("origin")
-    origin = windows.get(origin_id)
     explicit_window = constraints.get("window")
     if explicit_window and explicit_window not in windows:
         return explicit_connector_choice(constraints, reported, now)
+    named_workspace = constraints.get("workspace")
+    workspace = workspace_id(named_workspace, list(windows.values())) if named_workspace else None
+    if named_workspace and not workspace:
+        return choose("Can you select the intended tab in its existing workspace using the native picker?")
+    origin_id = constraints.get("origin") or (None if workspace else desktop.get("origin"))
+    origin = windows.get(origin_id)
+    if origin and workspace and origin.get("workspace") != workspace:
+        return choose("Which workspace should I use, the one you named or the one containing your origin window?")
+    workspace = workspace or (origin or {}).get("workspace") or desktop.get("origin_workspace")
     if origin_id and not origin:
         return choose("Which window are you working from now?")
-    attached = None if explicit_window else session_route(constraints, reported)
+    attached = None if explicit_window or named_workspace or constraints.get("origin") else session_route(constraints, reported)
     if attached:
         return {
             "status": "selected",
@@ -192,8 +220,8 @@ def resolve(desktop, constraints, reported, now):
             "tab": attached["tab"],
             "created": now,
         }
-    if not explicit_window and (not origin or not origin.get("workspace")):
-        return choose("Which open browser window should I use?")
+    if not explicit_window and not workspace:
+        return choose("Which existing browser tab should I use in your workspace? Select it once in the native picker.")
 
     # Session routes have no native window identity.
     reported = [route for route in reported if route.get("scope") != "session"]
@@ -203,7 +231,7 @@ def resolve(desktop, constraints, reported, now):
             continue
         if explicit_window and window["id"] != explicit_window:
             continue
-        if not explicit_window and window.get("workspace") != origin["workspace"]:
+        if (not explicit_window or named_workspace) and window.get("workspace") != workspace:
             continue
         if constraints.get("browser") and constraints["browser"] != window["browser"]:
             continue
@@ -216,7 +244,8 @@ def resolve(desktop, constraints, reported, now):
     # Compare stacking only when the provider can place every candidate in that order.
     if any(window["id"] not in order for window, _ in candidates):
         order = {}
-    candidates.sort(key=lambda pair: window_rank(pair[0], origin, order))
+    rank_origin = origin or ({"id": None} if workspace else None)
+    candidates.sort(key=lambda pair: window_rank(pair[0], rank_origin, order))
     eligible = [
         (window, [route for route in routes if route["readiness"] != "unavailable"])
         for window, routes in candidates
@@ -224,9 +253,12 @@ def resolve(desktop, constraints, reported, now):
     ]
     if not eligible:
         target, target_routes = candidates[0]
-        rank = window_rank(target, origin, order)
-        tied_windows = sum(window_rank(window, origin, order) == rank for window, _ in candidates)
-        if tied_windows != 1 or not order or not constraints.get("connector") or target_routes:
+        rank = window_rank(target, rank_origin, order)
+        tied_windows = sum(window_rank(window, rank_origin, order) == rank for window, _ in candidates)
+        connector = constraints.get("connector")
+        if not connector and desktop.get("provider") in ("win32", "wsl-win32") and target["browser"] == "chrome":
+            connector = "playwright-extension"
+        if tied_windows != 1 or (not order and not explicit_window) or not connector or target_routes:
             return choose(
                 "Which of these windows is connected to the browser tool you want to use?",
                 (window for window, _ in candidates)
@@ -239,21 +271,21 @@ def resolve(desktop, constraints, reported, now):
             "origin_evidence": desktop.get("origin_evidence"),
             "evidence": {
                 "provider": desktop.get("provider"),
-                "same_workspace": bool(origin and origin.get("workspace") == target.get("workspace")),
+                "same_workspace": bool(workspace and workspace == target.get("workspace")),
                 "order": order.get(target["id"]),
             },
             "window": window_identity(target),
-            "route": {"connector": constraints["connector"], "window": target["id"], "mode": "picker", "readiness": "setup"},
+            "route": {"connector": connector, "window": target["id"], "mode": "picker", "readiness": "setup"},
             "tab": constraints.get("tab"),
             "created": now,
         }
     target, routes = eligible[0]
-    rank = window_rank(target, origin, order)
+    rank = window_rank(target, rank_origin, order)
     eligible_ids = {window["id"] for window, _ in eligible}
     connector = constraints.get("connector")
     uncertain = []
     for window, candidate_routes in candidates:
-        if window["id"] == target["id"] or window_rank(window, origin, order) > rank:
+        if window["id"] == target["id"] or window_rank(window, rank_origin, order) > rank:
             continue
         if window["id"] in eligible_ids or (
             not candidate_routes and connector not in window.get("checked_connectors", [])
@@ -274,10 +306,10 @@ def resolve(desktop, constraints, reported, now):
         "status": "setup" if route["readiness"] == "setup" else "selected",
         "target": {**label(target), "profile": route.get("profile") or target.get("profile")},
         "origin": window_identity(origin) if origin else None,
-        "origin_evidence": "explicit" if constraints.get("origin") else desktop.get("origin_evidence"),
+        "origin_evidence": "explicit" if constraints.get("origin") or named_workspace else desktop.get("origin_evidence"),
         "evidence": {
             "provider": desktop.get("provider"),
-            "same_workspace": bool(origin and origin.get("workspace") == target.get("workspace")),
+            "same_workspace": bool(workspace and workspace == target.get("workspace")),
             "order": order.get(target["id"]),
         },
         "window": window_identity(target),
@@ -305,7 +337,10 @@ def verify(desktop, decision, binding, now):
             return unavailable("The connector must report this session's attached tab again.")
         if binding.get("readiness") != "ready" or binding.get("tab") != route["tab"] or binding.get("connection") != route["connection"]:
             return unavailable("The attached tab or connection changed. Resolve again.")
+        if not route.get("connector_window") or binding.get("connector_window") != route["connector_window"]:
+            return unavailable("The attached connector window changed. Resolve again.")
         return {"status": "verified", "connector": route["connector"], "window": None,
+                "connector_window": route["connector_window"],
                 "tab": route["tab"], "connection": route["connection"], "evidence": "connector-session"}
     if provider == "native-chooser":
         if binding.get("scope") != "connector":
@@ -325,8 +360,10 @@ def verify(desktop, decision, binding, now):
     profile = route.get("profile") or expected.get("profile")
     if profile and binding.get("profile") != profile:
         return unavailable("The connector reported a different or unknown profile.")
-    if not binding.get("tab") or not binding.get("connection"):
-        return unavailable("Get the connector's current tab and connection identities.")
+    if not all(binding.get(key) for key in ("connector_window", "tab", "connection")):
+        return unavailable("Get the connector's current window, tab and connection identities.")
+    if route.get("connector_window") and binding["connector_window"] != route["connector_window"]:
+        return unavailable("The connector window changed. Resolve again.")
     if decision.get("tab") and binding["tab"] != decision["tab"]:
         return unavailable("The connector reported a different tab.")
     if route.get("connection") and binding["connection"] != route["connection"]:
@@ -334,7 +371,7 @@ def verify(desktop, decision, binding, now):
     method = binding.get("method")
     if method == "native-picker" and binding.get("tab_confirmed") is True:
         provenance = "user-selected"
-    elif method == "connector" and route["mode"] in ("exact", "existing"):
+    elif method == "connector" and route["mode"] in ("exact", "existing") and route.get("connector_window"):
         provenance = "connector-verified"
     else:
         return unavailable("Confirm the exact target through the connector or the user's native tab choice.")
@@ -342,27 +379,53 @@ def verify(desktop, decision, binding, now):
         "status": "verified",
         "connector": binding["connector"],
         "window": binding["window"],
+        "connector_window": binding["connector_window"],
         "tab": binding["tab"],
         "connection": binding["connection"],
         "evidence": provenance,
     }
 
 
+def selected_windows_window(desktop, decision, now):
+    if decision.get("status") not in ("selected", "setup") or not 0 <= now - decision["created"] <= MAX_AGE:
+        raise ValueError("Resolve the Windows target again before inspecting it.")
+    if desktop.get("provider") not in ("win32", "wsl-win32") or desktop["provider"] != decision["evidence"]["provider"]:
+        raise ValueError("Use the resolved native Windows target from a shell with Windows interop.")
+    expected = decision.get("window") or {}
+    windows = index(desktop)
+    window = windows.get(expected.get("id"))
+    origin = decision.get("origin")
+    if not window or window_identity(window) != expected or (
+        origin and window_identity(windows.get(origin["id"], {})) != origin
+    ):
+        raise ValueError("The selected window or origin changed. Resolve again.")
+    return window
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("action", choices=("snapshot", "resolve", "verify"))
+    parser.add_argument("action", choices=("snapshot", "resolve", "verify", "inspect-windows", "read-windows-tab"))
     parser.add_argument("--workdir", help=argparse.SUPPRESS)  # accepted for older instructions; unused
+    parser.add_argument("--workspace", help="Workspace ID or unique name supplied by the current session")
+    parser.add_argument("--origin", help="Native origin window ID supplied by the current session")
     args = parser.parse_args()
     action = args.action
     try:
+        context = {**environment_context(), **{key: getattr(args, key) for key in ("workspace", "origin")
+                                              if getattr(args, key)}}
         if action == "snapshot":
             result = snapshot()
+            result["request_context"] = context
             result["captured"] = time.time()
-            origin = index(result).get(result.get("origin"), {})
+            windows = index(result)
+            origin = windows.get(context.get("origin") or (None if context.get("workspace") else result.get("origin")), {})
+            workspace = workspace_id(context["workspace"], list(windows.values())) if context.get("workspace") else (
+                origin.get("workspace") or result.get("origin_workspace")
+            )
             known_ids = {window["id"] for window in result["windows"]}
             result["order"] = [window_id for window_id in result["order"] if window_id in known_ids]
             for window in result["windows"]:
-                if not origin.get("workspace") or window.get("workspace") != origin["workspace"]:
+                if not workspace or window.get("workspace") != workspace:
                     window.pop("title", None)
         else:
             raw = sys.stdin.read() if not sys.stdin.isatty() else ""
@@ -374,10 +437,25 @@ def main():
                 desktop = snapshot()
             now = time.time()
             if action == "resolve":
-                result = resolve(desktop, request.get("constraints", {}), request.get("routes", []), now)
-            else:
+                result = resolve(desktop, {**context, **request.get("constraints", {})}, request.get("routes", []), now)
+            elif action == "verify":
                 result = verify(desktop, request["decision"], request["binding"], now)
-    except (KeyError, TypeError, ValueError, AttributeError) as error:
+            else:
+                from windows_attach import inspect_windows, read_windows_tab
+                decision = request["decision"]
+                window = selected_windows_window(desktop, decision, now)
+                if action == "inspect-windows":
+                    result = inspect_windows(window, request)
+                else:
+                    binding = request["binding"]
+                    result = read_windows_tab(window, binding, verify(desktop, decision, binding, now))
+    except subprocess.CalledProcessError:
+        print(json.dumps({"status": "invalid", "reason": "The Windows probe could not inspect the selected target."}))
+        return 2
+    except subprocess.TimeoutExpired:
+        print(json.dumps({"status": "invalid", "reason": "Windows interop timed out while inspecting the selected target."}))
+        return 2
+    except (KeyError, TypeError, ValueError, AttributeError, OSError, subprocess.SubprocessError) as error:
         print(json.dumps({"status": "invalid", "reason": str(error)}))
         return 2
     print(json.dumps(result, ensure_ascii=True))

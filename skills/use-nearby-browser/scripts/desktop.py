@@ -25,8 +25,8 @@ def browser_kind(app):
     return BROWSERS.get(app)
 
 
-def run(*args):
-    completed = subprocess.run(args, check=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=8)
+def run(*args, timeout=8):
+    completed = subprocess.run(args, check=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=timeout)
     return completed.stdout.decode("utf-8", errors="replace")
 
 
@@ -45,28 +45,46 @@ def native_snapshot(command, provider, caller_apps):
     desktop["provider"] = provider
     desktop["origin"] = None
     foreground = next((win for win in desktop["windows"] if win["id"] == desktop.get("foreground")), None)
-    # caller_apps come from this session's own environment (WT_SESSION, TERM_PROGRAM,
-    # VS Code's IPC hook): the foreground window being that frontend is the evidence.
-    # Window titles are not: agents and shells retitle terminals (Claude Code shows the
-    # session's topic), so a work-folder name in the title failed for the usual case.
-    if (
-        foreground
-        and foreground["app"].casefold() in caller_apps
-        and foreground.get("workspace")
-    ):
-        desktop["origin"] = foreground["id"]
-        desktop["origin_evidence"] = "foreground window is the frontend this session runs in"
+    # WT_SESSION and similar variables identify a frontend, not its HWND or workspace.
+    frontends = [win for win in desktop["windows"] if win["app"].casefold() in caller_apps]
+    workspaces = {win.get("workspace") for win in frontends}
+    if len(workspaces) == 1 and None not in workspaces:
+        desktop["origin_workspace"] = next(iter(workspaces))
+        desktop["origin_evidence"] = "matching frontend is confined to this workspace"
+        if len(frontends) == 1:
+            desktop["origin"] = frontends[0]["id"]
+        elif foreground in frontends:
+            desktop["origin"] = foreground["id"]
+    elif len(workspaces) > 1:
+        desktop["reason"] = "The session's frontend has windows on multiple workspaces. Supply its workspace or native origin."
     return desktop
 
 
-def windows_snapshot(wsl):
-    program = (HERE / "windows.ps1").read_text(encoding="utf-8")
+def windows_command(script, request=None):
+    path = str(HERE / script)
+    if is_wsl():
+        path = run("wslpath", "-w", path).strip()
+    encoded_path = base64.b64encode(path.encode()).decode("ascii")
+    program = (
+        f"$nearbyScript = [Text.Encoding]::UTF8.GetString([Convert]::FromBase64String('{encoded_path}'))\n"
+        "& ([scriptblock]::Create([IO.File]::ReadAllText($nearbyScript)))"
+    )
+    if request is not None:
+        payload = base64.b64encode(json.dumps(request).encode()).decode("ascii")
+        program = (
+            f"$nearbyRequest = [Text.Encoding]::UTF8.GetString([Convert]::FromBase64String('{payload}'))"
+            " | ConvertFrom-Json\n" + program
+        )
     encoded = base64.b64encode(program.encode("utf-16-le")).decode("ascii")
+    return ("powershell.exe", "-NoProfile", "-NonInteractive", "-STA", "-EncodedCommand", encoded)
+
+
+def windows_snapshot(wsl):
     callers = {"windowsterminal", "windowsterminalpreview"} if os.environ.get("WT_SESSION") else set()
     if os.environ.get("TERM_PROGRAM") == "vscode" and os.environ.get("VSCODE_IPC_HOOK_CLI"):
         callers = {"code", "code - insiders"}
     return native_snapshot(
-        ("powershell.exe", "-NoProfile", "-NonInteractive", "-EncodedCommand", encoded),
+        windows_command("windows.ps1"),
         "wsl-win32" if wsl else "win32",
         callers,
     )
