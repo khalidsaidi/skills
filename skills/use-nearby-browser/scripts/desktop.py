@@ -5,6 +5,7 @@ import json
 import os
 from pathlib import Path
 import re
+import stat
 import subprocess
 import sys
 
@@ -25,8 +26,9 @@ def browser_kind(app):
     return BROWSERS.get(app)
 
 
-def run(*args, timeout=8):
-    completed = subprocess.run(args, check=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=timeout)
+def run(*args, timeout=8, env=None):
+    completed = subprocess.run(args, check=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+                               timeout=timeout, env=env)
     return completed.stdout.decode("utf-8", errors="replace")
 
 
@@ -60,6 +62,68 @@ def native_snapshot(command, provider, caller_apps):
     return desktop
 
 
+def session_interop(proc=Path("/proc"), sockets=Path("/run/WSL"), pid=None):
+    """Find the requesting WSL2 session's relay, without trusting inherited WSL_INTEROP."""
+    pid = os.getpid() if pid is None else pid
+    seen = set()
+    while pid > 1 and pid not in seen:
+        seen.add(pid)
+        try:
+            record = (proc / str(pid) / "stat").read_text()
+            name, fields = record.rsplit(")", 1)
+            fields = fields.split()
+            parent = int(fields[1])
+            name = name.partition("(")[2]
+            if name.casefold() in ("screen", "tmux") or name.startswith("tmux:"):
+                return None
+            if re.fullmatch(r"Relay(?:\(\d+\))?", name):
+                socket = sockets / f"{pid}_interop"
+                metadata = socket.lstat()
+                if stat.S_ISSOCK(metadata.st_mode):
+                    return socket, fields[19], metadata.st_dev, metadata.st_ino
+                return None
+        except (OSError, IndexError, ValueError):
+            return None
+        pid = parent
+    return None
+
+
+def apply_console_origin(desktop):
+    origin = desktop.pop("console_origin", None)
+    if origin:
+        candidates = [w for w in desktop["windows"] if
+                      w["app"].casefold() in ("windowsterminal", "windowsterminalpreview")
+                      and all(w.get(key) == origin.get(key) and w.get(key)
+                              for key in ("id", "pid", "instance", "workspace"))]
+        if len(candidates) == 1:
+            desktop["origin"] = candidates[0]["id"]
+            desktop["origin_evidence"] = "wsl-console-owner"
+            return desktop
+    desktop["reason"] = "The requesting WSL session's Windows Terminal window could not be verified."
+    return desktop
+
+
+def wsl_snapshot():
+    relay = None if os.environ.get("TMUX") or os.environ.get("STY") else session_interop()
+    command = windows_command("windows.ps1", {"console_origin": bool(relay)})
+    desktop = None
+    if relay:
+        try:
+            desktop = json.loads(run(*command, env={**os.environ, "WSL_INTEROP": str(relay[0])}))
+        except (OSError, subprocess.SubprocessError):
+            # A retired relay can still leave its socket behind. Inventory remains useful
+            # for explicit choices, but a different interop session cannot prove the origin.
+            command = windows_command("windows.ps1")
+        else:
+            if session_interop() != relay:
+                desktop.pop("console_origin", None)
+    if desktop is None:
+        desktop = json.loads(run(*command, env={key: value for key, value in os.environ.items() if key != "WSL_INTEROP"}))
+        desktop.pop("console_origin", None)
+    desktop.update(provider="wsl-win32", origin=None)
+    return apply_console_origin(desktop)
+
+
 def windows_command(script, request=None):
     path = str(HERE / script)
     if is_wsl():
@@ -80,12 +144,14 @@ def windows_command(script, request=None):
 
 
 def windows_snapshot(wsl):
+    if wsl:
+        return wsl_snapshot()
     callers = {"windowsterminal", "windowsterminalpreview"} if os.environ.get("WT_SESSION") else set()
     if os.environ.get("TERM_PROGRAM") == "vscode" and os.environ.get("VSCODE_IPC_HOOK_CLI"):
         callers = {"code", "code - insiders"}
     return native_snapshot(
         windows_command("windows.ps1"),
-        "wsl-win32" if wsl else "win32",
+        "win32",
         callers,
     )
 

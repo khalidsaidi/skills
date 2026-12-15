@@ -207,7 +207,11 @@ def resolve(desktop, constraints, reported, now):
     workspace = workspace or (origin or {}).get("workspace") or desktop.get("origin_workspace")
     if origin_id and not origin:
         return choose("Which window are you working from now?")
-    attached = None if explicit_window or named_workspace or constraints.get("origin") else session_route(constraints, reported)
+    console_scope = origin and desktop.get("origin_evidence") == "wsl-console-owner"
+    constrained = explicit_window or named_workspace or constraints.get("origin") or (
+        console_scope and not constraints.get("tab")
+    )
+    attached = None if constrained else session_route(constraints, reported)
     if attached:
         return {
             "status": "selected",
@@ -223,8 +227,8 @@ def resolve(desktop, constraints, reported, now):
     if not explicit_window and not workspace:
         return choose("Which existing browser tab should I use in your workspace? Select it once in the native picker.")
 
-    # Session routes have no native window identity.
-    reported = [route for route in reported if route.get("scope") != "session"]
+    # A session route can participate in desktop selection only with a native mapping.
+    reported = [route for route in reported if route.get("scope") != "session" or route.get("window")]
     candidates = []
     for window in windows.values():
         if not window.get("browser"):
