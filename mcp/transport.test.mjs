@@ -43,15 +43,71 @@ test("modern clients can discover the server directly without a change notificat
   assert.equal(discovery.capabilities.tools.listChanged, false);
 });
 
-test("legacy initialization is rejected with the supported protocol version", async () => {
+// Clients that still open with the 2025 "initialize" handshake are served statelessly: every
+// request is answered on its own, with no session ID, as one event on a response stream.
+async function legacyRpc(body, headers = {}) {
   const response = await mcp.fetch(new Request(endpoint, {
     method: "POST",
-    headers: jsonHeaders,
+    headers: { ...jsonHeaders, ...headers },
+    body: JSON.stringify({ jsonrpc: "2.0", ...body }),
+  }));
+  assert.equal(response.status, 200);
+  assert.equal(response.headers.get("mcp-session-id"), null);
+  const text = await response.text();
+  const payload = /^text\/event-stream/.test(response.headers.get("content-type"))
+    ? text.split("\n").find(line => line.startsWith("data: ")).slice(6)
+    : text;
+  const { error, result } = JSON.parse(payload);
+  assert.equal(error, undefined);
+  return result;
+}
+
+test("clients using the 2025 initialize handshake can connect and call tools", async () => {
+  const legacy = "2025-11-25";
+  const init = await legacyRpc({
+    id: 1,
+    method: "initialize",
+    params: { protocolVersion: legacy, clientInfo, capabilities: {} },
+  });
+  assert.equal(init.protocolVersion, legacy);
+  assert.equal(init.serverInfo.name, "guide-for-sales-navigator");
+  assert.equal(init.capabilities.tools.listChanged, false);
+
+  const versionHeader = { "mcp-protocol-version": legacy };
+  const initialized = await mcp.fetch(new Request(endpoint, {
+    method: "POST",
+    headers: { ...jsonHeaders, ...versionHeader },
+    body: JSON.stringify({ jsonrpc: "2.0", method: "notifications/initialized" }),
+  }));
+  assert.equal(initialized.status, 202);
+
+  const { tools } = await legacyRpc({ id: 2, method: "tools/list" }, versionHeader);
+  assert.deepEqual(tools.map(tool => tool.name).sort(), [
+    "check_boolean_query", "get_note", "list_topics", "search_notes",
+  ]);
+  const call = await legacyRpc(
+    { id: 3, method: "tools/call", params: { name: "list_topics", arguments: {} } },
+    versionHeader,
+  );
+  assert.equal(call.structuredContent.total_notes, 421);
+});
+
+test("a request for an unknown protocol version is rejected with the supported version", async () => {
+  const unknown = "2099-01-01";
+  const response = await mcp.fetch(new Request(endpoint, {
+    method: "POST",
+    headers: { ...jsonHeaders, "mcp-protocol-version": unknown, "mcp-method": "tools/list" },
     body: JSON.stringify({
       jsonrpc: "2.0",
       id: 1,
-      method: "initialize",
-      params: { protocolVersion: "2025-11-25", clientInfo, capabilities: {} },
+      method: "tools/list",
+      params: {
+        _meta: {
+          "io.modelcontextprotocol/protocolVersion": unknown,
+          "io.modelcontextprotocol/clientInfo": clientInfo,
+          "io.modelcontextprotocol/clientCapabilities": {},
+        },
+      },
     }),
   }));
   assert.equal(response.status, 400);
