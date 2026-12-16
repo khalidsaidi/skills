@@ -9,7 +9,8 @@ This is an independent project. It isn't affiliated with or endorsed by LinkedIn
 In Claude Code:
 
 ```
-/plugin install linkedin-sales-navigator --marketplace khalidsaidi/skills
+/plugin marketplace add khalidsaidi/skills
+/plugin install sales-navigator-guide-by-khalid-saidi@khalidsaidi-skills
 ```
 
 With the `skills` CLI:
@@ -20,7 +21,7 @@ npx skills add khalidsaidi/skills --skill linkedin-sales-navigator
 
 ## Example prompts
 
-- "Find VP-level finance buyers at US logistics companies with 200 to 1,000 employees, and save the search."
+- "Plan a search for VP-level finance buyers at US logistics companies with 200 to 1,000 employees that I can run and save."
 - "Why can't this user see the Salesforce sync settings? Walk me through what to check."
 - "What's the difference between an InMail, an Open Profile message and a first-degree message?"
 - "Set up SCIM provisioning with Okta. Which fields stay controlled by the identity provider?"
