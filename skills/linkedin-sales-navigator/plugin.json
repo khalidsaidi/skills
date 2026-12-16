@@ -1,0 +1,20 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "guide-for-sales-navigator",
+  "description": "Independent guide to LinkedIn Sales Navigator: prospecting, lists, messaging, CRM integrations, admin and billing, from paraphrased notes on its help articles. Not affiliated with LinkedIn.",
+  "version": "1.1.0",
+  "author": {
+    "name": "Khalid Saidi",
+    "url": "https://github.com/khalidsaidi"
+  },
+  "homepage": "https://skills.khalidsaidi.com/",
+  "repository": "https://github.com/khalidsaidi/skills",
+  "license": "MIT",
+  "keywords": [
+    "linkedin",
+    "sales-navigator",
+    "prospecting",
+    "crm",
+    "sales"
+  ]
+}
