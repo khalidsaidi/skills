@@ -1,0 +1,19 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.khalidsaidi/guide-for-sales-navigator",
+  "title": "Guide for Sales Navigator",
+  "description": "Unofficial notes on LinkedIn Sales Navigator help articles (Nov 2026) and a Boolean query check.",
+  "version": "2.0.0",
+  "websiteUrl": "https://skills.khalidsaidi.com/",
+  "repository": {
+    "url": "https://github.com/khalidsaidi/skills",
+    "source": "github",
+    "subfolder": "mcp"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://skills.khalidsaidi.com/linkedin-sales-navigator/mcp"
+    }
+  ]
+}
