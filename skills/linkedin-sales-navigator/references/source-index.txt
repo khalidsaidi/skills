@@ -11,7 +11,7 @@ a102025,InMail overview,https://www.linkedin.com/help/sales-navigator/answer/a10
 a102026,Before cancellation,https://www.linkedin.com/help/sales-navigator/answer/a102026,articles-billing.md,True,full article; no collapsed sections or tabs.
 a102027,Core billing details,https://www.linkedin.com/help/sales-navigator/answer/a102027,articles-billing.md,True,full article.
 a102028,Online Advanced license quantities,https://www.linkedin.com/help/sales-navigator/answer/a102028,articles-administration.md,True,full article and troubleshooting table; no collapsed sections or tabs.
-a102030,Turn Salesforce sync on/off,https://www.linkedin.com/help/sales-navigator/answer/a102030,articles-crm.md,True,full article.
+a102030,Turn Salesforce sync on/off,https://www.linkedin.com/help/sales-navigator/answer/a102030,articles-crm.md,False,404 as of 2026-12-26; historical note; current guidance a16260001.
 a102031,Export restrictions,https://www.linkedin.com/help/sales-navigator/answer/a102031,articles-prospecting.md,True,full article; no tabs or collapsed sections.
 a10209040,User CRM authentication,https://www.linkedin.com/help/sales-navigator/answer/a10209040,articles-crm.md,True,full textual article; no tabs or collapsed sections. Domain-location illustration not separately inspected.
 a10215127,SCIM entity mapping,https://www.linkedin.com/help/sales-navigator/answer/a10215127,articles-identity.md,True,"full public article text, all sections/tables, 2026-11-05."
@@ -215,6 +215,7 @@ a148042,Account Center context switching,https://www.linkedin.com/help/sales-nav
 a148043,Sales Navigator SSO overview,https://www.linkedin.com/help/sales-navigator/answer/a148043,articles-identity.md,True,full article.
 a14820023,Default payment method,https://www.linkedin.com/help/sales-navigator/answer/a14820023,articles-billing.md,True,full article.
 a1487425,Activate billing Admin Center,https://www.linkedin.com/help/billing/answer/a1487425,articles-billing.md,True,"complete public article text and returned platform/FAQ sections, 2026-11-05."
+a1488137,Contract billing and company information,https://www.linkedin.com/help/sales-navigator/answer/a1488137,articles-billing.md,True,full article; added 2026-12-26.
 a14890021,Contract payment method,https://www.linkedin.com/help/sales-navigator/answer/a14890021,articles-billing.md,True,full article.
 a149084,EDI/SSO security whitepaper launcher,https://www.linkedin.com/help/sales-navigator/answer/a149084,articles-identity.md,True,"full article. Old attachment is broken; current a1450539 links to same titled EDI/SSO whitepaper, all 11 pages and binding diagram reviewed."
 a150068,Enterprise profiles,https://www.linkedin.com/help/sales-navigator/answer/a150068,articles-identity.md,True,full article and five expanded sections.
@@ -257,19 +258,25 @@ a1655151,Business Manager CRM sharing,https://www.linkedin.com/help/sales-naviga
 a1657264,SCIM setup and FAQ,https://www.linkedin.com/help/sales-navigator/answer/a1657264,articles-identity.md,True,full article and every expanded FAQ.
 a1658198,Employer-provided activation,https://www.linkedin.com/help/sales-navigator/answer/a1658198,articles-identity.md,True,full article; no collapsed sections or tabs.
 a16641001,Current ROI reporting and CRM,https://www.linkedin.com/help/sales-navigator/answer/a16641001,articles-crm.md,True,full article and tables; updated one month ago at review.
+a16646972,Dynamics admin setup guide,https://www.linkedin.com/help/sales-navigator/answer/a16646972,articles-crm.md,True,full article; added 2026-12-26.
 a16648520,Purchase troubleshooting,https://www.linkedin.com/help/sales-navigator/answer/a16648520,articles-billing.md,True,full scenarios and routing table; no collapsed sections or tabs.
 a16650530,Free trial,https://www.linkedin.com/help/sales-navigator/answer/a16650530,articles-billing.md,True,full article; no collapsed sections or tabs.
 a1665456,LinkedIn AI-assisted help,https://www.linkedin.com/help/sales-navigator/answer/a1665456,articles-fundamentals.md,True,full article.
 a16656004,Salesforce integration troubleshooting,https://www.linkedin.com/help/sales-navigator/answer/a16656004,articles-crm.md,True,full troubleshooting tables.
 a16656509,Purchase routing,https://www.linkedin.com/help/sales-navigator/answer/a16656509,articles-billing.md,True,full article and routing tables; no collapsed sections or tabs.
+a16661778,Product-admin purchase permissions,https://www.linkedin.com/help/sales-navigator/answer/a16661778,articles-administration.md,True,full article; added 2026-12-26.
 a16662488,Advanced to Advanced Plus,https://www.linkedin.com/help/sales-navigator/answer/a16662488,articles-billing.md,True,full article and visible FAQs; no collapsed sections or tabs.
 a16669154,Salesforce integration FAQ,https://www.linkedin.com/help/sales-navigator/answer/a16669154,articles-crm.md,True,"every displayed question, all tables."
+a16679281,Dynamics integration overview,https://www.linkedin.com/help/sales-navigator/answer/a16679281,articles-crm.md,True,full article; added 2026-12-26.
+a16679465,Dynamics integration FAQ,https://www.linkedin.com/help/sales-navigator/answer/a16679465,articles-crm.md,True,full article; added 2026-12-26.
+a16680410,Dynamics security guide,https://www.linkedin.com/help/sales-navigator/answer/a16680410,articles-crm.md,True,full article; added 2026-12-26.
+a16682452,Dynamics integration troubleshooting,https://www.linkedin.com/help/sales-navigator/answer/a16682452,articles-crm.md,True,full article; added 2026-12-26.
 a1672649,Premium partner benefits,https://www.linkedin.com/help/sales-navigator/answer/a1672649,articles-billing.md,True,"complete public article text and returned platform/FAQ sections, 2026-11-05."
 a168061,Boolean search syntax,https://www.linkedin.com/help/sales-navigator/answer/a168061,articles-prospecting.md,True,full article.
 a1682569,October–December 2023 release,https://www.linkedin.com/help/sales-navigator/answer/a1682569,articles-releases.md,True,full article and matrix; linked presentation separate.
 a170004,Contact creation,https://www.linkedin.com/help/sales-navigator/answer/a170004,articles-crm.md,True,full article and considerations; no collapsed sections or tabs.
 a182007,Google authentication for admins,https://www.linkedin.com/help/sales-navigator/answer/a182007,articles-identity.md,True,full article and expanded setup.
-a182193,Hidden Salesforce fields,https://www.linkedin.com/help/sales-navigator/answer/a182193,articles-crm.md,True,full article. Linked technical URL redirects to a8037044; current complete Salesforce security/field tables a16429009 reviewed.
+a182193,Hidden Salesforce fields,https://www.linkedin.com/help/sales-navigator/answer/a182193,articles-crm.md,False,404 as of 2026-12-26; historical note; current guidance a16656004.
 a186605,Manage group membership,https://www.linkedin.com/help/sales-navigator/answer/a186605,articles-administration.md,True,"full article, all four expanded methods."
 a186668,User/group action index,https://www.linkedin.com/help/sales-navigator/answer/a186668,articles-administration.md,True,full article and action links.
 a186744,Remove users,https://www.linkedin.com/help/sales-navigator/answer/a186744,articles-administration.md,True,full article and both methods.
@@ -304,6 +311,7 @@ a520972,Mobile sign-in troubleshooting (Recruiter article),https://www.linkedin.
 a521796,Second email benefits,https://www.linkedin.com/help/sales-navigator/answer/a521796,articles-identity.md,True,"complete public article text, including all returned FAQ and platform sections, 2026-11-05."
 a524876,Dynamics automatic disconnect errors,https://www.linkedin.com/help/sales-navigator/answer/a524876,articles-crm.md,True,entire error/remedy table.
 a528092,EDI and SSO privacy overview,https://www.linkedin.com/help/sales-navigator/answer/a528092,articles-identity.md,True,"complete public article text, including all returned FAQ and platform sections, 2026-11-05."
+a530911,Custom CRM field mapping,https://www.linkedin.com/help/sales-navigator/answer/a530911,articles-crm.md,True,full article; added 2026-12-26.
 a534069,July–September 2021 releases,https://www.linkedin.com/help/sales-navigator/answer/a534069,articles-releases.md,True,full article and 11 expanded sections.
 a541352,Learning Center access,https://www.linkedin.com/help/sales-navigator/answer/a541352,articles-fundamentals.md,True,full article.
 a543292,October–December 2021 release,https://www.linkedin.com/help/sales-navigator/answer/a543292,articles-releases.md,True,full release/matrix; linked deck separate.
@@ -341,6 +349,7 @@ a6505240,Mandatory message logging,https://www.linkedin.com/help/sales-navigator
 a6508653,April–June 2024 release,https://www.linkedin.com/help/sales-navigator/answer/a6508653,articles-releases.md,True,full article and matrix; linked presentation separate.
 a6582138,Advanced/Plus billing details,https://www.linkedin.com/help/sales-navigator/answer/a6582138,articles-billing.md,True,Corporate and Subscription tabs.
 a6806590,HubSpot connection conflict,https://www.linkedin.com/help/sales-navigator/answer/a6806590,articles-crm.md,True,full article; no tabs or collapsed sections.
+a6813385,Close billing account,https://www.linkedin.com/help/sales-navigator/answer/a6813385,articles-billing.md,True,full article; added 2026-12-26.
 a6820964,July–September 2024 release,https://www.linkedin.com/help/sales-navigator/answer/a6820964,articles-releases.md,True,full article and matrix; linked presentation separate.
 a6841315,Lead IQ,https://www.linkedin.com/help/sales-navigator/answer/a6841315,articles-intelligence.md,True,full article including FAQs retrieved through public documentation service.
 a6841922,Gong Embedded Experiences,https://www.linkedin.com/help/sales-navigator/answer/a6841922,articles-integrations.md,True,full article and all three feature sections.
@@ -349,7 +358,7 @@ a6846471,HubSpot widget placement,https://www.linkedin.com/help/sales-navigator/
 a6847751,Message Assist,https://www.linkedin.com/help/sales-navigator/answer/a6847751,articles-messaging.md,True,full article.
 a6847835,Bulk map CRM updates,https://www.linkedin.com/help/sales-navigator/answer/a6847835,articles-crm.md,True,full article; no tabs or collapsed sections.
 a6857001,Update billing currency,https://www.linkedin.com/help/sales-navigator/answer/a6857001,articles-billing.md,True,"complete public article text, including all returned FAQ and platform sections, 2026-11-05."
-a6866506,Salesforce widget loading errors,https://www.linkedin.com/help/sales-navigator/answer/a6866506,articles-crm.md,True,full article.
+a6866506,Salesforce widget loading errors,https://www.linkedin.com/help/sales-navigator/answer/a6866506,articles-crm.md,False,404 as of 2026-12-26; historical note; current guidance a16656004.
 a6884154,Mainland China online purchase changes,https://www.linkedin.com/help/sales-navigator/answer/a6884154,articles-billing.md,True,full article and four expanded FAQs.
 a709336,Core receipts,https://www.linkedin.com/help/sales-navigator/answer/a709336,articles-billing.md,True,full article; no collapsed sections or tabs.
 a7101400,Generative AI,https://www.linkedin.com/help/sales-navigator/answer/a7101400,articles-intelligence.md,True,full article and 16 expanded FAQ sections.
@@ -420,3 +429,4 @@ a9360086,Product-admin license purchases,https://www.linkedin.com/help/sales-nav
 a9372090,Billing-admin license purchases,https://www.linkedin.com/help/sales-navigator/answer/a9372090,articles-billing.md,True,full article and troubleshooting table; no collapsed sections or tabs.
 a9394055,Customer Communities,https://www.linkedin.com/help/sales-navigator/answer/a9394055,articles-fundamentals.md,True,full article.
 a9527083,Sales Navigator email destination,https://www.linkedin.com/help/sales-navigator/answer/a9527083,articles-messaging.md,True,full article.
+a9616063,Bulgaria euro transition,https://www.linkedin.com/help/sales-navigator/answer/a9616063,articles-billing.md,True,full article; added 2026-12-26.

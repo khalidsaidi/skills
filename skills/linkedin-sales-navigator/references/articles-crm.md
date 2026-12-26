@@ -1,6 +1,6 @@
 # Crm article references
 
-Reviewed 2026-11-05. Notes are paraphrases. Verify current availability and procedures before acting. Review status distinguishes complete article text from supplementary media.
+Reviewed 2026-11-05; rechecked 2026-12-26. Notes are paraphrases. Verify current availability and procedures before acting. Review status distinguishes complete article text from supplementary media.
 
 ## Contents
 
@@ -26,14 +26,20 @@ Reviewed 2026-11-05. Notes are paraphrases. Verify current availability and proc
 - [a158016 — CRM Sync permissions](#a158016)
 - [a131108 — Cross-CRM contact creation](#a131108)
 - [a16641001 — Current ROI reporting and CRM](#a16641001)
+- [a530911 — Custom CRM field mapping](#a530911)
+- [a16646972 — Dynamics admin setup guide](#a16646972)
 - [a106041 — Dynamics application source](#a106041)
 - [a524876 — Dynamics automatic disconnect errors](#a524876)
 - [a162367 — Dynamics contact creation technical guide](#a162367)
 - [a103031 — Dynamics embedded profiles](#a103031)
 - [a108047 — Dynamics enablement guide launcher](#a108047)
 - [a107070 — Dynamics installation guide launcher](#a107070)
+- [a16679465 — Dynamics integration FAQ](#a16679465)
+- [a16679281 — Dynamics integration overview](#a16679281)
+- [a16682452 — Dynamics integration troubleshooting](#a16682452)
 - [a454254 — Dynamics lead creation technical guide](#a454254)
 - [a419798 — Dynamics OAuth admin consent](#a419798)
+- [a16680410 — Dynamics security guide](#a16680410)
 - [a107057 — Dynamics security whitepaper launcher](#a107057)
 - [a162563 — Dynamics sync controls](#a162563)
 - [a6270076 — Embedded Account IQ](#a6270076)
@@ -133,8 +139,8 @@ Sales Navigator admins can review a Business Manager request to reuse the CRM co
 <a id="a727786"></a>
 ## a727786 — Configure Person Accounts
 Source: https://www.linkedin.com/help/sales-navigator/answer/a727786
-Reviewed: full article; no tabs or collapsed sections.
-Admin Settings → CRM Production → Salesforce → authenticate → Person Account → feature settings → advanced settings → finish. An existing connection must be disconnected/reconnected according to this older guide. Do not switch production account modes without assessing data deletion and service impact. Enable only authorized features; native integration required.
+Review: full article; rechecked 2026-12-26.
+Person accounts require Native Integration. Follow Step 6 (connect Salesforce) of admin guide a16260001 with these changes: on the CRM Account Type step pick Person account → Next: Configure settings → switch on the features wanted for person accounts (article recommends all) → Next: Advanced settings → complete the required ROI Reporting and won-opportunity value fields. The setup guide requires disconnecting and reconnecting an existing Sync connection. Do not switch production account modes without assessing data deletion and service impact; enable only authorized features.
 
 <a id="a170004"></a>
 ## a170004 — Contact creation
@@ -199,8 +205,8 @@ Matching scores identity/company/contact/location signals. Hidden Salesforce fie
 <a id="a8037044"></a>
 ## a8037044 — CRM resource index
 Source: https://www.linkedin.com/help/sales-navigator/answer/a8037044
-Reviewed: full article and all resource tables; no tabs or collapsed sections.
-Advanced Plus CRM hub routes by role/task: Salesforce overview, admin setup, seller quick start, security, FAQ and troubleshooting; Dynamics setup/app/validation/security; HubSpot and Oracle enablement/security; shared embedded, ROI and contact-creation guides. Lead IQ in each supported CRM requires CRM Sync. Salesforce resources are being reorganized first; related indexes may lag.
+Review: full article and all resource tables; rechecked 2026-12-26.
+CRM integration is Advanced Plus only. Hub routes by CRM and task. Salesforce and Dynamics 365 now both use the new six-resource set: get started/benefits, admin setup, shared seller quick start (a16280024), security, FAQ and troubleshooting (Dynamics: a16679281, a16646972, a16680410, a16679465, a16682452). HubSpot and Oracle still list only CRM Sync configuration plus the shared HubSpot/Oracle security document; the same restructuring is planned for them. Shared resources: Embedded Profiles/Experiences, ROI Reporting, contact creation. Lead IQ in any supported CRM requires CRM Sync.
 
 <a id="a443840"></a>
 ## a443840 — CRM sandbox
@@ -226,6 +232,18 @@ Source: https://www.linkedin.com/help/sales-navigator/answer/a16641001
 Reviewed: full article and tables; updated one month ago at review.
 Advanced Plus admin, configured CRM Sync and opportunity-read permissions; Salesforce, Dynamics, HubSpot, Oracle supported despite some Salesforce-specific phrasing. Representatives generate reports. Tracks connections, accounts viewed/saved, leads saved, InMail and public social engagement against closed-won outcomes. Sourced differs from broader influenced attribution; neither proves causal lift.
 Admin Settings → CRM Production → Imported from CRM → ROI Reporting; select actual opportunity amount field. Missing restricted field requires scoped permissions then48–72h ingestion. Optional total revenue uses one currency; verify conversion. Representatives see aggregated metrics/optionally enabled totals, not deal-level CRM/revenue or full customer list. This supersedes older FAQ's absolute claim that no revenue totals are visible. Seller LinkedIn opt-out affects those actions, not Sales Navigator or opportunity data. Interpret over sales-cycle length (article recommends two full cycles) and pair with adoption/baseline.
+
+<a id="a530911"></a>
+## a530911 — Custom CRM field mapping
+Source: https://www.linkedin.com/help/sales-navigator/answer/a530911
+Review: full article; added 2026-12-26.
+Sales Navigator admins only; only Salesforce and Dynamics support it. Maps LinkedIn standard entities to custom CRM fields, mainly to improve matching, and applies across features (writeback, contact/lead creation, accounts and others). Each custom CRM field can map to one LinkedIn entity. Unsupported: several CRM fields onto the same LinkedIn entity, unique custom data with no standard LinkedIn counterpart, custom objects/entities (mapping is field-level only), and remapping to export extra data points (export fields stay fixed). Admin → Admin Settings → CRM Mapping → Edit → choose a custom field per LinkedIn entity; Copy from Sandbox / Copy from Production replicates earlier mappings between environments; review the pop-ups and Confirm. Any change triggers re-ingestion; allow up to 48 hours (also stated as up to two days). Reset All reverts to defaults. A separate field-mapping-errors article covers failures.
+
+<a id="a16646972"></a>
+## a16646972 — Dynamics admin setup guide
+Source: https://www.linkedin.com/help/sales-navigator/answer/a16646972
+Review: full article and both appendices; added 2026-12-26.
+First-time Dynamics 365 admin setup. Dynamics 365 Sales on-premises is unsupported, and a Microsoft Relationship Sales subscription does not provision the LinkedIn license automatically. Needs Dynamics 365 online 8.2+ with API access, a Dynamics 365 Sales admin license, the LinkedIn for Dynamics CRM enterprise app enabled in Azure (consent/auth controls), the System Administrator role and pop-ups allowed for the Dynamics domain. A dedicated integration user is recommended (switching later means disconnect and resync) and needs read on the WhoAmI and RetrieveUserPrivilegeByPrivilegeName functions; View-level access on listed objects covers admin features, while writeback needs each user's sign-in. Sales Navigator side: Advanced Plus, admin plus user access for verification, JavaScript; optional sandbox with a small test set. Install the app via Microsoft documentation; turning the integration on in Dynamics does not enable CRM Sync. Daily profile-photo updates need Sync; personal/employment changes need Sync and validation. Connect: Admin Settings → CRM → Production → Microsoft Dynamics 365 Sales → Log in with the integration user, then the four-step guide (login, account type Business, CRM settings, advanced settings). An existing Sync connection must be disconnected and reconnected. Settings cover import/autosave (pipeline-stage Not Sure still pulls all open opportunities) and export toggles for validation, contact/lead create/update and logging Smart Links, calls, notes, messages/InMails and connection requests; advanced step is opt-in ROI with won-value field and optional revenue total currency, with reports from the LinkedIn rep. OAuth over TLS; Bulk API pulls every 12 hours; first ingestion takes days to a week. Validation: Exported to CRM → Validate CRM Data (toggle off to stop); daily or weekly; covers contacts owned by, or tied to accounts/opportunities of, syncing Advanced Plus users; starts within two cycles; sandbox stage 10 contacts. Four system views (all/my opportunities at risk with a departed contact, all/my contacts not at company), granted through CRM permissions. Writeback is on by default; enable logging toggles under Exported to CRM; users authenticate at first writeback and every 90 days; calls log only from the mobile app; nothing before June 23, 2021; have one or two users test a contact creation and an InMail. Verify embedded profiles on all four record types, a recent sync timestamp, InMail writeback, flag population and ROI currency; the rep can supply Lead IQ/Account IQ usage reports. Writeback subject formats mirror the Salesforce guide.
 
 <a id="a106041"></a>
 ## a106041 — Dynamics application source
@@ -263,6 +281,24 @@ Source: https://www.linkedin.com/help/sales-navigator/answer/a107070
 Reviewed: full article. Linked Microsoft Learn installation article reviewed in full; see implementation-guides.md.
 Points to Dynamics2016/365 installation instructions.
 
+<a id="a16679465"></a>
+## a16679465 — Dynamics integration FAQ
+Source: https://www.linkedin.com/help/sales-navigator/answer/a16679465
+Review: full article; added 2026-12-26.
+Admins: connect with a dedicated integration user, not a personal admin whose credentials may be revoked. View/read-only on listed objects and fields enables admin features; write is needed only on Tasks, Notes and Calls for writeback. First import takes days to a week, then 12-hour updates; last-sync timestamp is in Admin Settings CRM summary. Sandbox testing, including user authentication, is supported. Embedded Profiles work without Sync, though some Embedded Experience actions (e.g., creating a lead from Find Key People) need it. Sellers: full experience requires Advanced Plus; the first CRM log or lead/contact creation prompts Dynamics sign-in, then roughly every 90 days; only calls started in the mobile app auto-log; matching weighs name, contact details and geography, and rematches from the embedded profile apply contract-wide. Sync can run without writeback; writeback adds InMails, messages, notes, mobile calls and Smart Link views and never overwrites or merges existing data. The Dynamics app adds LinkedIn metadata, fields and record types; with Update Leads and Contacts enabled, users review and pick field updates before confirming. The license holder owns shared information and appears as creator in reports, not the Sync admin. Admin controls: which users get autosave/writeback, writeback on/off, pipeline-entry stage, revenue field; the integration user can be restricted at record level only. Data: Sync stores listed fields encrypted with audited access; Embedded Profiles keep only ID mappings; Disconnect deletes imported data within 30 days while saves/alerts remain; access is revocable via Disconnect or Dynamics app authorization; ROI uses the Imported from CRM toggle with value field and currency, generated by the rep, and approved use of imported data. Article states US-hosted data, completed internal penetration testing, OAuth with TLS 1.2, CRM Sync not on AppSource (direct Dynamics API use) and certified-partner status; verify current assurance material before compliance decisions.
+
+<a id="a16679281"></a>
+## a16679281 — Dynamics integration overview
+Source: https://www.linkedin.com/help/sales-navigator/answer/a16679281
+Review: full article and both tables; added 2026-12-26.
+Benefits and role routing for Dynamics 365. Claimed benefits: Embedded Profiles on lead/contact/account/opportunity records; writeback of InMails, messages, notes, calls, connection requests and Smart Link views; Not at Company validation with Opportunities at Risk – Contact Left views; surfacing past customers at new companies; ROI reports from the LinkedIn rep; Sync autosave of CRM leads/contacts/accounts plus CRM badges. Routing: admins → a16646972; sellers → shared quick start a16280024; IT/security → a16680410 and a16507013; admins and sellers → FAQ a16679465 and troubleshooting a16682452. Treat benefits as intended outcomes, not guaranteed results.
+
+<a id="a16682452"></a>
+## a16682452 — Dynamics integration troubleshooting
+Source: https://www.linkedin.com/help/sales-navigator/answer/a16682452
+Review: full article and all troubleshooting tables; added 2026-12-26.
+Setup: connect-time auth errors (also on lead/contact creation and InMail) usually mean the Sales Navigator OAuth app isn't installed/enabled; closing or refreshing guided setup restarts it at Step 1; missing object read access → fix in Dynamics, then Check Permission Status; integration user lacking read on WhoAmI/RetrieveUserPrivilegeByPrivilegeName can't enable Sync; disconnects after personnel changes → re-sync with an integration user; first import up to a week, then 12-hourly; one seat failing to enable Sync usually means Dynamics and LinkedIn emails differ → align them, otherwise disconnect/reconnect (user data unaffected). Records: missing Sales Navigator tab → App Settings > LinkedIn integration → turn on Sales Navigator integration → Save; photo/employment updates need Sync (employment also validation) plus the matching integration settings. Matching: Match Correction fixes wrong matches; one CRM record per LinkedIn entity, so pick the right duplicate manually in the embedded profile; no badge → manual match, shared contract-wide; no auto-unsave on ownership change, but contacts re-save on new open opportunities. Writeback: per-user CRM connection separate from admin, re-prompted about every 90 days; missing activities → admin writeback toggles and user API write on Tasks/Notes/Calls; calls only from the mobile app; accounts receive notes only; LinkedIn company data is never written. Validation: flag may take up to 48 hours; never filling means Sync, the app, the three Dynamics LinkedIn integration settings or Validate CRM Data is missing; only owner-eligible contacts are checked; the four system views need CRM-granted access. Permissions: no Sales Navigator override of record read/write; badges show to all users without exposing content. Reports: move from LinkedIn custom Task record types to standard Task with subject filters; report on the license-holder field to see who acted. Dynamics configuration questions go to Microsoft support.
+
 <a id="a454254"></a>
 ## a454254 — Dynamics lead creation technical guide
 Source: https://www.linkedin.com/help/sales-navigator/answer/a454254
@@ -274,6 +310,12 @@ Plus+sync admin enables, individual OAuth same instance. Required first/last/com
 Source: https://www.linkedin.com/help/sales-navigator/answer/a419798
 Review: full article.
 Legacy Azure portal path: directory > Enterprise applications > LinkedIn Sales Navigator Writeback > Permissions > Grant admin consent. Global Admin required according to article. Current Entra naming and permissions should be verified. Consent expands app access; inspect requested scopes and obtain action-time confirmation where required.
+
+<a id="a16680410"></a>
+## a16680410 — Dynamics security guide
+Source: https://www.linkedin.com/help/sales-navigator/answer/a16680410
+Review: full article and both appendices; added 2026-12-26.
+Assess two capabilities separately: CRM Sync imports Dynamics records into LinkedIn production databases (encrypted at rest, limited audited access) and writes selected activity back; Embedded Profiles keep only LinkedIn-ID-to-CRM-record-ID mappings, hold no credentials or record data, and never write to records. Prerequisites match a16646972 (online 8.2+, no on-premises, Azure LinkedIn for Dynamics CRM enterprise app for consent, System Administrator, integration user with WhoAmI/RetrieveUserPrivilegeByPrivilegeName read, View-level object access). TLS 1.2 over dedicated APIs; OAuth at the admin/integration layer (import) and per license (writeback, contact creation), so CRM permissions are respected and LinkedIn never holds CRM credentials; revoke via Sales Navigator settings or Dynamics app authorization. Flow: LinkedIn CRM gateway (extract/transform, OAuth store) → HTTPS proxy behind firewall → Dynamics REST API. The integration user can be blocked at record level only; badges show to every Sales Navigator user regardless of CRM permission but expose no content. Imported objects: Opportunity, ActivityPointer, Contact, Account, Team, Lead, SystemUser, Position; one initial import, then every 12 hours, mostly via Bulk API; last sync under Admin Settings > CRM > Production > Summary. Matched accounts/leads on open opportunities auto-save for the owner; manual matches and rematches from the embedded profile are shared contract-wide; match rates appear in aggregate. No auto-unsave on ownership change; contacts re-save on new open opportunities. Writeback: InMails, messages, notes, mobile-app calls and Smart Link views to matched accounts/contacts/leads, written instantly by the individual user, who must locate or create a record if unmatched; messages as standard tasks, notes on accounts/leads; accounts take notes only; no LinkedIn company data pushed. Disconnect stops import and deletes imported data within 30 days; account/lead saves and alerts stay. Embedded: Dynamics 365 for Sales online only, app package with no extra permissions, SSL parameter transport, LinkedIn/SSO sign-in subject to IdP token revocation, basic telemetry. Appendix A lists imported fields per object (custom field mapping a530911 available); Appendix B lists written fields for InMail, message, note, phone-call task and Smart Links viewed. Listed certifications (ISO 27001/27018, SSAE-18, SOC 2 Type II) and GDPR references: verify current Trust Center material for compliance decisions.
 
 <a id="a107057"></a>
 ## a107057 — Dynamics security whitepaper launcher
@@ -376,7 +418,7 @@ Routes admins to setup, sellers to quick start, IT to security/widget architectu
 <a id="a182193"></a>
 ## a182193 — Hidden Salesforce fields
 Source: https://www.linkedin.com/help/sales-navigator/answer/a182193
-Reviewed: full article. Linked technical URL redirects to a8037044; current complete Salesforce security/field tables a16429009 reviewed.
+Review: 404 as of 2026-12-26; historical note. Current guidance: a16656004.
 Missing field access can produce a required-fields error and prevent seat Sync. The old page highlights account billing/shipping/address fields and calls for editable access. Use the current permissions/security schema and least required access rather than indiscriminately making all CRM fields editable; current read-only integration guidance is more precise.
 
 <a id="a6806590"></a>
@@ -484,8 +526,8 @@ Older Salesforce guidance attributes failed manual matching to missing embedded 
 <a id="a16260001"></a>
 ## a16260001 — Salesforce admin setup guide
 Source: https://www.linkedin.com/help/sales-navigator/answer/a16260001
-Review: full guide, both installation paths, permission tables and appendices.
-Requires Advanced Plus, Salesforce API-capable edition, My Domain for Lightning, and admin plus user access for verification. Dedicated integration identity prevents employee-departure disconnects. AppExchange supports Classic and Not-at-Company validation; Native supports cadence steps. Standard User permission set required for non-admin embedded access; restricted installs need LID Apex/Visualforce access. Clone managed sets for missing Account Website/Industry/BillingAddress and Lead ConvertedAccountId/Company/Website/Industry/Address permissions. Classic sections use 100% width, 675 height, scrollbars, no label. OAuth/TLS sync imports every12hours; initial import may take a week. Guided flow selects account type, import/export toggles and optional ROI/currency. Validation daily/weekly, eligible owner-related contacts, scheduler package2.50+, allow two cycles; sandbox test10contacts. Activity writeback requires individual authentication; accounts accept notes, calls mobile only, retroactive cutoff June23,2021. Guide says90day reauthentication: reconcile with newer OAuth token-specific rules. Verify embedded components, timestamps, authorized test activity and validation. Six reports cover all/my open opportunities with departed contacts, past customers at new companies, all/my departed contacts. Use standard Task subjects instead of pre2021 custom types.
+Review: full guide, both installation paths, permission tables and appendices; rechecked 2026-12-26.
+Requires Advanced Plus; Salesforce Enterprise, Performance, Unlimited or Developer (Professional needs API Access and Chatter turned on, possibly at extra Salesforce cost); My Domain before the Lightning install; admin plus user access for verification; JavaScript. View-only integration credentials cover admin features; writeback needs each user's sign-in. Dedicated integration user prevents employee-departure disconnects (switching later means disconnect and resync). AppExchange Package (recommended) adds Classic components and Not at Company validation; Native Integration adds InMail/connection-request cadence steps. Install for all users or specific profiles; a Processing screen means an email on completion. Classic: Member+Company profiles on Lead/Contact, Company only on Account/Opportunity; Visualforce sections 100% width, 675 height, scrollbars, no label. Assistant app configures components; Enable Enterprise Features turns on validation. Standard User permission set required for non-system-admins' embedded access; non-admins who install or set up need the Setup User permission; restricted installs need LID Apex/Visualforce access. Clone managed sets for unpackageable standard fields (Account Website/Industry/BillingAddress; Lead ConvertedAccountId/Company/Website/Industry/Address) or extra system permissions; clones survive package updates. Connect: Admin Settings → CRM → Production → Salesforce → Login with the integration user, then the four-step guide (login, account type Business, CRM settings, advanced settings); an existing Sync connection must be disconnected and reconnected. Settings cover import/autosave (pipeline-stage Not Sure still pulls all open opportunities) and export toggles for validation, contact/lead create/update and logging Smart Links, calls, notes, messages/InMails and connection requests; advanced step is opt-in ROI with won-value field and optional revenue total currency. OAuth/TLS; Bulk API imports every 12 hours; first ingestion days to a week. Validation daily/weekly via the Assistant scheduler (2.50+, 15-minute slots or manual), eligible owner-related contacts, starts within two cycles; adjust Contact validation rules so the flag update isn't blocked; sandbox test 10 contacts. Writeback is on by default; individual authentication, calls mobile only, retroactive cutoff June 23, 2021. Guide says 90-day reauthentication: reconcile with newer OAuth token-specific rules. Verify embedded components, recent sync timestamp, an authorized test InMail with Add to CRM, flag population and ROI currency. Six reports cover all/my open opportunities with departed contacts, all/my past customers at new companies, all/my contacts not at company. Use standard Task subjects instead of pre-June-2021 custom types.
 
 <a id="a103029"></a>
 ## a103029 — Salesforce application overview
@@ -514,8 +556,8 @@ Use sandbox and latest app, with member components on lead/contact layouts and c
 <a id="a10975094"></a>
 ## a10975094 — Salesforce inactivity reconnection
 Source: https://www.linkedin.com/help/sales-navigator/answer/a10975094
-Reviewed: full article; no tabs or collapsed sections.
-Salesforce user-seat connections expire after 30 inactive days; admin connections are excluded and data is not lost. Reauthorize when prompted and retry the original task. The page routes through Admin Settings → CRM Production → Connect despite describing user seats; use the user-auth settings guide where the user lacks admin access.
+Review: full article; rechecked 2026-12-26.
+User-seat CRM connections expire after 30 inactive days; admin connections are unaffected. A paused connection shows a Reconnect prompt on CRM actions such as syncing or fetching data; data is kept, but CRM actions stay blocked and the prompt recurs until reconnected. Fix from the user's own settings: photo → Settings → Privacy and Data → CRM settings → Disconnect from CRM, then Connect to CRM and sign in; retry the original task. Wording is now CRM-generic, with links to the April–June 2026 release notes and Salesforce's connected/external client app security article.
 
 <a id="a16669154"></a>
 ## a16669154 — Salesforce integration FAQ
@@ -526,8 +568,8 @@ Dedicated integration user, required read access and separate user write permiss
 <a id="a16656004"></a>
 ## a16656004 — Salesforce integration troubleshooting
 Source: https://www.linkedin.com/help/sales-navigator/answer/a16656004
-Review: full troubleshooting tables.
-Check OAuth app installation, object read permissions and API-enabled edition first. Closed/refreshed setup restarts; initial ingestion can take a week. Admin token/user/org/IP errors trigger three-day buffer with no syncing, then disconnection; fix root cause and reconnect with active integration identity. Embedded issues: browser, assigned/activated layout, Standard User permissions, LID access, Plus license, then authentication; clone permission set for missing standard fields. One LinkedIn entity maps to one best-scoring CRM record; correct matches in embedded profile. Article says ownership changes do not unsave automatically, conflicting with other autosave guidance. Writeback: individual auth, API write access, matched target, account-notes-only and mobile calls; check user toggle. Validation requires package+sync+Plus, eligible contacts and permissive validation rules; sandbox10contacts. Reports need standard CRM grants; use standard Task subjects and creator field to identify acting seat holder. CRM badges can display existence to users lacking CRM record permission; content remains controlled by CRM. Never weaken IP restrictions or validation rules without understanding authorized scope.
+Review: full article and all troubleshooting tables; rechecked 2026-12-26.
+Setup: connect-time auth errors (also on lead/contact creation and InMail) usually mean the Sales Navigator OAuth app isn't installed/enabled; closing or refreshing guided setup restarts it at Step 1; missing object read access → fix in Salesforce, then Check Permission Status; disconnects after personnel changes → re-sync with a dedicated integration user; first ingestion up to a week, then 12-hour pulls (check last-sync timestamp). API access exists only on Enterprise, Unlimited, Developer and Performance; Contact and Group editions are unsupported. Grey-box widget: Salesforce CSP change; packages below 3.62 lack support → update (recommended) or add https://www.linkedin.com as a Trusted URL with font-src, frame-src and img-src (this absorbs retired a6866506). Auto-disconnect: an error starts a three-day buffer (still connected, no syncing), then disconnects contract and seat Sync features; listed causes are an inactive admin token holder, expired admin refresh token, inactive org and IP restrictions excluding LinkedIn ranges; fix, then Disconnect → Connect. Embedded issues in order: other browser, activated layouts on all four objects, Standard User permission set, LID Apex/Visualforce for profile-restricted installs, Advanced Plus license; insufficient-access despite the set → clone it; missing validation/Classic components means Native Integration, so install the AppExchange package; IdP token revocation requires re-auth. Matching: Match Correction for wrong matches; no badge → manual match in the embedded profile, shared contract-wide; one LinkedIn entity maps to one best-scoring record, so consolidate duplicates; ownership changes don't unsave, but contacts re-save on new open opportunities. A seat-level error that required Salesforce fields can't be read → make required fields visible and editable, especially account billing/shipping address, shipping city and postal code (absorbs retired a182193). Writeback: re-auth about every 90 days; missing activity → check user auth, API write on Tasks/Notes/Calls, matched account/contact/lead target, account notes only, calls from the mobile app; nothing before June 23, 2021; one user failing → their own writeback toggle. Validation: Contact validation rules can fail bulk updates (exempt the flag field or batch-job owner); nothing after enabling → wait 48 hours, confirm app, Sync and Advanced Plus; sandbox → stage 10 eligible contacts; eligible = owned by, or tied to accounts/opportunities of, syncing Advanced Plus users; reports need CRM-granted access; schedule jobs in the Assistant app to avoid clashes. Permissions: no Sales Navigator override for record read/write; badges show to all users without exposing content. Reports: migrate old LinkedIn Task record types to standard Task with subject filtering; use the creator field to identify the acting seat holder. Never weaken IP restrictions or validation rules without understanding authorized scope.
 
 <a id="a453837"></a>
 ## a453837 — Salesforce lead creation technical reference
@@ -574,8 +616,8 @@ CRM Sync stores encrypted imported records; widget stores ID mappings and teleme
 <a id="a16280024"></a>
 ## a16280024 — Salesforce seller quick start
 Source: https://www.linkedin.com/help/sales-navigator/answer/a16280024
-Review: full article and tables.
-After admin setup, seat assignment and user authentication: inspect embedded profiles, save relevant leads, log authorized InMail through Add to CRM, add CRM notes, review past-customers-at-new-companies report. Suggested daily routine combines pipeline review, alerts, profile context, activity logging and changed-contact follow-up. No CRM badge means no match, not proof there is no duplicate CRM record. Check duplicates before creating. Approximately90day authentication is article guidance, subject to newer OAuth policies. Outreach examples are suggestions, not permission to send messages.
+Review: full article and tables; rechecked 2026-12-26.
+Now covers Salesforce and Dynamics 365 (HubSpot/Oracle to follow). Prerequisites: admin finished setup and assigned a seat; seller completed CRM Sync user authentication. Sellers then get Embedded Profiles on lead/contact/account/opportunity pages, CRM badges linking matched leads/accounts to records, and one-click Add to CRM logging for InMails, messages, notes, calls and Smart Link views; Sync also auto-saves open-opportunity accounts/contacts, surfaces job movers and flags stale CRM data. Names differ by CRM: job changers = Salesforce SN: My Past Customers at New Companies report / Dynamics My Contacts Not at Company view; opportunities with departed contacts = SN: Contacts No Longer at My Open Opps / My Opportunities at Risk – Contact Left. First hour: open a record's LinkedIn profile (LinkedIn or SSO sign-in persists until session/token expiry); save a lead from the embedded profile for alerts; send an InMail with Add to CRM (first use prompts CRM auth; CRM subject starts with an InMail-sent label); add a note that saves to the matched record; open the job-change report/view (ask the admin for access if needed). Best practices: reauthenticate when prompted (about every 90 days), keep Add to CRM on by default, check the profile before outreach, treat a missing badge as unlinked and save or create, review job changers in a weekly 15-minute block. Daily routine: CRM pipeline review, alerts, profile context, log every touchpoint, Not at Company follow-up, end-of-day CRM check. No CRM badge means no match, not proof there is no duplicate CRM record; check duplicates before creating. Approximately 90-day authentication is article guidance, subject to newer OAuth policies. Outreach examples are suggestions, not permission to send messages.
 
 <a id="a107025"></a>
 ## a107025 — Salesforce sync/writeback guide launcher
@@ -592,7 +634,7 @@ Describes import of CRM data and selective activity writeback. New a16429009 pro
 <a id="a6866506"></a>
 ## a6866506 — Salesforce widget loading errors
 Source: https://www.linkedin.com/help/sales-navigator/answer/a6866506
-Review: full article.
+Review: 404 as of 2026-12-26; historical note. Current guidance: a16656004.
 Grey widget can result from CSP changes; update package to3.62+ or current version. Documented alternative trusts https://www.linkedin.com for font-src/frame-src/img-src. Prefer package fix and inspect current security policy; no wildcard or global CSP bypass.
 
 <a id="a125962"></a>
@@ -604,7 +646,7 @@ CRM and Sales Navigator admins should jointly test Advanced Plus integration in 
 <a id="a102030"></a>
 ## a102030 — Turn Salesforce sync on/off
 Source: https://www.linkedin.com/help/sales-navigator/answer/a102030
-Review: full article.
+Review: 404 as of 2026-12-26; historical note. Current guidance: a16260001.
 Legacy guide: one Salesforce instance per contract, API-enabled edition, SalesNav admin+Plus, JavaScript. Admin settings controls autosaves/opportunity stage/value. Disconnect can purge imported data within30days without manually saved leads/accounts; not a temporary pause. Current setup supports separate sandbox configuration; reconcile scope before interpreting one-instance statement.
 
 <a id="a105127"></a>

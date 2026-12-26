@@ -1,6 +1,6 @@
 ---
 name: linkedin-sales-navigator
-description: Explain LinkedIn Sales Navigator from the author's paraphrased notes on its public help articles, dated 2026-11-05, and help the user plan prospecting, interpret results they share and draft outreach. The user runs Sales Navigator and sends every message; this skill never operates the user's account. Use for search and Boolean planning, prospect comparison, buyer research, account planning, outreach drafting, feature questions, onboarding, CRM integrations, administration, billing and troubleshooting. Covers Boolean search, personas, lists, alerts, Buyer Intent, Account IQ, Lead IQ, relationship maps, TeamLink, InMail, Smart Links, mobile, Microsoft Teams, reporting, licenses, SSO, SCIM, transfers and privacy. Keep the advice independent of any business or product.
+description: Explain LinkedIn Sales Navigator from the author's paraphrased notes on its public help articles, dated 2026-12-26, and help the user plan prospecting, interpret results they share and draft outreach. The user runs Sales Navigator and sends every message; this skill never operates the user's account. Use for search and Boolean planning, prospect comparison, buyer research, account planning, outreach drafting, feature questions, onboarding, CRM integrations, administration, billing and troubleshooting. Covers Boolean search, personas, lists, alerts, Buyer Intent, Account IQ, Lead IQ, relationship maps, TeamLink, InMail, Smart Links, mobile, Microsoft Teams, reporting, licenses, SSO, SCIM, transfers and privacy. Keep the advice independent of any business or product.
 ---
 
 # LinkedIn Sales Navigator
@@ -14,7 +14,7 @@ This skill explains Sales Navigator and helps the user use it. The user works in
 - **You do:** explain features and settings from the notes, plan searches and Boolean queries, compare prospects from results the user shares, and draft messages.
 - **The user does:** everything in their Sales Navigator account, including running searches, saving leads and lists, changing settings, and sending messages, InMail, invitations and introduction requests.
 
-The notes are the author's paraphrases of LinkedIn's public Sales Navigator help articles, reviewed on 2026-11-05. They are not LinkedIn's own documentation and may be out of date. Each note links its source article. When currency matters, such as limits, pricing, availability, security requirements or anything the user is about to act on, open the note's source link if you can browse, or ask the user to check it, and say that the note is dated 2026-11-05.
+The notes are the author's paraphrases of LinkedIn's public Sales Navigator help articles, last checked against the live articles on 2026-12-26. They are not LinkedIn's own documentation and may be out of date. Each note links its source article. When currency matters, such as limits, pricing, availability, security requirements or anything the user is about to act on, open the note's source link if you can browse, or ask the user to check it, and say that the note was last checked on 2026-12-26.
 
 Never sign in to, browse, click through or operate the user's Sales Navigator or LinkedIn account, and never send, post, accept, invite or reply on their behalf, even when asked or approved. If the user asks you to, explain the steps so they can do it themselves.
 
@@ -55,7 +55,7 @@ Search the topic files by article ID, title or keywords. Read the complete match
 
 1. Ask only for what changes the answer: plan, role, purchase channel, device, language and relevant integration. Do not claim to know the user's account; rely on what they tell you.
 2. Distinguish entitlement from rollout eligibility, admin enablement, individual authentication and record-level permission. A missing button may reflect any of these.
-3. Treat the notes as a snapshot dated 2026-11-05. For changing limits, pricing, availability and security requirements, check the live help article each note links, or tell the user to.
+3. Treat the notes as a snapshot dated 2026-12-26. For changing limits, pricing, availability and security requirements, check the live help article each note links, or tell the user to.
 4. Prefer the current feature-specific guide over an old release announcement, glossary or PDF. Check source-status.md before recommending Sales Assistant or following legacy CRM instructions.
 
 ## Plan and compare prospects

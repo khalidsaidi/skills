@@ -1,6 +1,6 @@
 # Sales Navigator workflow reference
 
-Review snapshot: 2026-11-05. Use the detailed article notes for exceptions and current official sources before consequential action. See source-status.md for source replacements, retired features and unavailable supplementary material. This collection is generic across companies and industries.
+Review snapshot: 2026-11-05; every article rechecked 2026-12-26. Use the detailed article notes for exceptions and current official sources before consequential action. See source-status.md for source replacements, retired features and unavailable supplementary material. This collection is generic across companies and industries.
 
 ## Contents
 

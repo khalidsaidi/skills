@@ -83,6 +83,6 @@ test("all four tools work over the current MCP protocol", async () => {
   assert.equal(search.results[0].article_id, "a168061");
   const note = await call("get_note", { article_id: "a168061" });
   assert.equal(note.source_url, search.results[0].source_url);
-  assert.equal((await call("list_topics", {})).total_notes, 421);
+  assert.equal((await call("list_topics", {})).total_notes, 431);
   assert.equal((await call("check_boolean_query", { query: "manager AND finance" })).valid, true);
 });

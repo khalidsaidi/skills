@@ -4,8 +4,8 @@ import { checkBooleanQuery, getNote, listTopics, searchNotes } from "./lib/tools
 
 test("every note is available, grouped by topic", () => {
   const { total_notes, topics } = listTopics();
-  assert.equal(total_notes, 421);
-  assert.equal(topics.reduce((n, t) => n + t.note_count, 0), 421);
+  assert.equal(total_notes, 431);
+  assert.equal(topics.reduce((n, t) => n + t.note_count, 0), 431);
 });
 
 test("search finds a note by title, keyword and ID", () => {

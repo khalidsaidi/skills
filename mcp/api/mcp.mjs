@@ -14,7 +14,7 @@ const readOnly = (title) => ({
 
 // Added to every tool description, so each one says what the guide covers and what it doesn't touch.
 const SCOPE =
-  " Covers Sales Navigator search and filters, lists, alerts, InMail and messaging, CRM integrations, SSO and SCIM, licenses, billing and troubleshooting, from 421 notes on its public help articles dated 2026-11-05. It reads only these bundled notes and doesn't access LinkedIn or the user's account.";
+  " Covers Sales Navigator search and filters, lists, alerts, InMail and messaging, CRM integrations, SSO and SCIM, licenses, billing and troubleshooting, from 431 notes on its public help articles, last checked 2026-12-26. It reads only these bundled notes and doesn't access LinkedIn or the user's account.";
 const result = (data) => ({
   content: [{ type: "text", text: JSON.stringify(data) }],
   structuredContent: data,
@@ -22,11 +22,11 @@ const result = (data) => ({
 
 function createServer() {
   const server = new McpServer(
-    { name: "guide-for-sales-navigator", title: "Guide for Sales Navigator", version: "2.0.0" },
+    { name: "guide-for-sales-navigator", title: "Guide for Sales Navigator", version: "2.1.0" },
     {
       capabilities: { tools: { listChanged: false } },
       instructions:
-        "Guide for Sales Navigator: an independent guide to LinkedIn Sales Navigator, built from 421 paraphrased notes on its public help articles, dated 2026-11-05. Not affiliated with or endorsed by LinkedIn. It reads only these notes and doesn't access LinkedIn or any account. Use search_notes, then get_note to read a note in full, and cite its source_url. Use check_boolean_query before someone runs a Boolean search. Check current LinkedIn documentation for details that may have changed.",
+        "Guide for Sales Navigator: an independent guide to LinkedIn Sales Navigator, built from 431 paraphrased notes on its public help articles, last checked 2026-12-26. Not affiliated with or endorsed by LinkedIn. It reads only these notes and doesn't access LinkedIn or any account. Use search_notes, then get_note to read a note in full, and cite its source_url. Use check_boolean_query before someone runs a Boolean search. Check current LinkedIn documentation for details that may have changed.",
     },
   );
 

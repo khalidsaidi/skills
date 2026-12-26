@@ -1,6 +1,6 @@
 # Guide for Sales Navigator
 
-Helps an agent use and explain LinkedIn Sales Navigator: account and lead search, Boolean filters, lists, alerts, InMail, CRM integrations, SSO, licenses, billing and troubleshooting. It works from 421 paraphrased notes on the public Sales Navigator help articles, each linking to its source, dated 2026-11-05.
+Helps an agent use and explain LinkedIn Sales Navigator: account and lead search, Boolean filters, lists, alerts, InMail, CRM integrations, SSO, licenses, billing and troubleshooting. It works from 431 paraphrased notes on the public Sales Navigator help articles, each linking to its source, last checked against the live articles on 2026-12-26.
 
 This is an independent project. It isn't affiliated with or endorsed by LinkedIn. LinkedIn and Sales Navigator are trademarks of LinkedIn Corporation. The notes are a dated snapshot, so check LinkedIn's current documentation for anything that may have changed.
 

@@ -1,6 +1,6 @@
 # Billing article references
 
-Reviewed 2026-11-05. Notes are paraphrases. Verify current availability and procedures before acting. Review status distinguishes complete article text from supplementary media.
+Reviewed 2026-11-05; rechecked 2026-12-26. Notes are paraphrases. Verify current availability and procedures before acting. Review status distinguishes complete article text from supplementary media.
 
 ## Contents
 
@@ -14,11 +14,14 @@ Reviewed 2026-11-05. Notes are paraphrases. Verify current availability and proc
 - [a102026 — Before cancellation](#a102026)
 - [a1466287 — Billing management overview](#a1466287)
 - [a9372090 — Billing-admin license purchases](#a9372090)
+- [a9616063 — Bulgaria euro transition](#a9616063)
 - [a563180 — Cancel Apple-purchased Premium](#a563180)
 - [a721024 — Cancel online Advanced](#a721024)
 - [a719066 — Cancel online Core](#a719066)
 - [a545578 — Cancel Premium by purchase channel](#a545578)
 - [a107063 — Change billing cycle](#a107063)
+- [a6813385 — Close billing account](#a6813385)
+- [a1488137 — Contract billing and company information](#a1488137)
 - [a138006 — Contract or invoice company name](#a138006)
 - [a14890021 — Contract payment method](#a14890021)
 - [a102027 — Core billing details](#a102027)
@@ -63,8 +66,8 @@ Reviewed 2026-11-05. Notes are paraphrases. Verify current availability and proc
 <a id="a1472036"></a>
 ## a1472036 — Access billing Admin Center
 Source: https://www.linkedin.com/help/billing/answer/a1472036
-Reviewed: complete public article text and returned platform/FAQ sections, 2026-11-05.
-Activated users: For Business > My Apps > Manage Billing. Unactivated: For Business > Explore more > Admin Center. Sales Navigator contracts supported by this current access article; older activation article claiming Sales unsupported is stale rollout text.
+Review: full article; rechecked 2026-12-26.
+Activated users: For Business → My Apps → Manage Billing. Not yet activated: For Business → Explore more for business → Admin Center, which leads to an information page ahead of activation. Billing covers Hiring, Learning and Sales Navigator contracts. Recruiter and Sales Navigator admins can also open it in-product from the profile-picture dropdown; it opens in a new tab at a role-dependent pane: Contracts and payments for billing admins, User & license management for product admins, Overview for holders of both roles. Older activation text claiming Sales is unsupported is stale rollout wording.
 
 <a id="a1487425"></a>
 ## a1487425 — Activate billing Admin Center
@@ -111,14 +114,20 @@ Cancellation affects Sales Navigator data and credits, not the personal LinkedIn
 <a id="a1466287"></a>
 ## a1466287 — Billing management overview
 Source: https://www.linkedin.com/help/sales-navigator/answer/a1466287
-Reviewed: both purchase-type tabs; linked PDF remains separate dependency.
-Sales-assisted billing admins manage contracts/orders/renewal, missing contracts, invoices/order forms, cards, billing/company change requests and extra capacity. Online subscribers manage purchases/receipts/cards/tax details. Language follows LinkedIn.com. Role and purchase channel determine available controls; article links detailed common billing procedures.
+Review: full article; rechecked 2026-12-26.
+Self-serve purchase management; billing-permission holders see contracts, orders, purchases and transactions. Sales-assisted Hiring, Learning and Sales Navigator customers: account basics, contracts and renewal info, add missing contracts, invoice/order-form downloads, card edits, payment and company change requests, contact and PO edits, extra licenses (plus job slots for Recruiter). Online Premium subscribers (Career, Business, Sales Navigator, Recruiter Lite, Learning): account basics, purchases, receipts, cards, tax details. Language follows the LinkedIn.com setting. Linked PDF remains a separate dependency; the article indexes detailed procedures such as a1488137 and a160198. Role and purchase channel determine available controls.
 
 <a id="a9372090"></a>
 ## a9372090 — Billing-admin license purchases
 Source: https://www.linkedin.com/help/sales-navigator/answer/a9372090
 Reviewed: full article and troubleshooting table; no collapsed sections or tabs.
 For sales-representative contracts, billing admins use Admin Center → Contracts & Orders → contract → available products → Purchase. Sales Navigator allows up to 25 additional Advanced/Advanced Plus licenses through this flow. Review quantity, proration, payment/invoice/PO and order total. Provisioning is normally within 24 hours; credit review can take 1–2 business days. Assignment requires license-management permission. Online Advanced purchaser admins use a different route. Actual purchase requires explicit user scope and budget.
+
+<a id="a9616063"></a>
+## a9616063 — Bulgaria euro transition
+Source: https://www.linkedin.com/help/sales-navigator/answer/a9616063
+Review: full article; added 2026-12-26.
+From January 1, 2026 Bulgaria moves from lev (BGN) to euro; new and recurring charges and refunds are in EUR across paid products, Sales Navigator included. EUR prices displayed from November 1, 2025 under EU-region pricing. Sales Navigator rows at publication (ex-VAT / incl. 20% VAT): Core monthly 87.35/104.08, quarterly 236.46/283.08, annual 741.32/889.06; Advanced monthly 112.91/135.05, annual 1,252.61/1,503.01, no quarterly. New buyers are charged, invoiced and receipted in euros. Existing Premium, Sales Navigator, Learning and Recruiter Lite subscribers are told to cancel before January 1, 2026 and resubscribe after their billing date, yet the page says instruction emails and one-click cancellation begin January 1: a timing inconsistency. Job posts: close by December 31, 2025, close the job-posting billing account, then repost (page says after December 22, 2025, also inconsistent). iTunes/Play Store purchases: cancel and seek reimbursement through Apple/Google after January 1, 2026. Tables document the transition, not necessarily today's prices; for Sales Navigator preserve eligible data and weigh cancellation consequences (a102026) before canceling.
 
 <a id="a563180"></a>
 ## a563180 — Cancel Apple-purchased Premium
@@ -150,11 +159,23 @@ Source: https://www.linkedin.com/help/sales-navigator/answer/a107063
 Reviewed: Corporate and Subscription tabs.
 Corporate customers contact representative; online subscribers use Purchases → Active → Billing information → Billing frequency → Edit/Update. Effective at current period end. Core enters via profile Settings → Manage your Billing settings. Monthly/yearly options and advertised savings require live price verification.
 
+<a id="a6813385"></a>
+## a6813385 — Close billing account
+Source: https://www.linkedin.com/help/sales-navigator/answer/a6813385
+Review: full article; added 2026-12-26.
+Prerequisites: no open jobs, unpaid invoices or balances, or remaining credits; any of these blocks closure. Admin Center → Purchases → Close billing account. Closure purges promotional-offer, balance, billing-account, setup and configuration data, so save needed documents first. The last invoice arrives about 48 hours after balances are cleared. Purging billing data requires explicit user confirmation.
+
+<a id="a1488137"></a>
+## a1488137 — Contract billing and company information
+Source: https://www.linkedin.com/help/sales-navigator/answer/a1488137
+Review: full article; added 2026-12-26.
+Admin Center → Contracts and Orders → contract. Overview → Edit PO opens a dialog to replace the PO number → Save. Billing information section shows Company information (bill-to/ship-to addresses, tax registration ID, exemption details, bill-to attention line), Contacts (primary, billing, invoice recipients) and Payment information (frequency, payment term, method, invoice date, currency and language, optional special instructions). Company and payment changes: Request change → describe → Submit request; Billing Support reviews and, if approved, applies them to the contract and applicable invoices. Contacts: Edit → Save, applied directly. A change request is not an immediate edit; confirm approval before relying on it.
+
 <a id="a138006"></a>
 ## a138006 — Contract or invoice company name
 Source: https://www.linkedin.com/help/billing/answer/a138006
-Reviewed: complete public article text and returned platform/FAQ sections, 2026-11-05.
-Rebrand/cosmetic/legal-ending changes can amend active contract. Separate registered business requires replacement signed contract, up to five days per guide, or at renewal. Preferred name can appear alongside existing invoice name. Use support form; do not confuse display-name edit with legal entity transfer.
+Review: full article; rechecked 2026-12-26.
+Scope: Recruiter, Sales, Jobs and Learning contracts bought through a sales representative; Campaign Manager users file a separate request. An active contract's name can be amended only for rebrand, cosmetic or legal-entity-type change (e.g. LLC to Inc.). Bill-to/ship-to change to a separately registered business needs a new signed replacement contract (up to five days), or the form can be submitted now to take effect at renewal. Faster option: a Preferred Name shown beside the existing invoice name. Punctuation, capitalization or legal-ending tweaks go through the webform. Do not confuse display-name edit with legal entity transfer.
 
 <a id="a14890021"></a>
 ## a14890021 — Contract payment method
@@ -267,8 +288,8 @@ Online multi-user Advanced to corporate Advanced/Plus or another multi-user Adva
 <a id="a1340105"></a>
 ## a1340105 — Online payment methods
 Source: https://www.linkedin.com/help/sales-navigator/answer/a1340105
-Reviewed: complete public article text and returned platform/FAQ sections, 2026-11-05.
-Admin Center > Payment methods supports add/edit/delete/change; newly added method must be assigned to active subscription. No update through LinkedIn mobile app. Failed recurring charge may use another stored eligible method. Apple/Google store billing or wallets managed through their providers. Distinguish adding method from selecting it for contract.
+Review: full article; rechecked 2026-12-26.
+Online purchasers (Premium, job postings, InMail credits) add/edit/delete/change methods in Admin Center → Payment methods; a newly added method must then be applied to the active subscription. Not editable in the mobile app. Methods are stored automatically at purchase; several can be kept for different products. An error on adding typically means the new method's billing country differs from that of the first LinkedIn purchase: use a same-country method or cancel and resubscribe (for Sales Navigator weigh cancellation consequences first). A failed recurring charge may be retried on another eligible stored method. No stored payment for Ads or Sponsored Jobs. iOS/Google Play purchases are managed via Apple/Google support; Apple Pay/Google Pay via those wallets. Distinguish adding a method from assigning it to a contract.
 
 <a id="a15540098"></a>
 ## a15540098 — Payment wallet
@@ -285,8 +306,8 @@ Single-user onlineCore/Advanced→corporateAdvanced/Plus requires activated corp
 <a id="a1672649"></a>
 ## a1672649 — Premium partner benefits
 Source: https://www.linkedin.com/help/sales-navigator/answer/a1672649
-Reviewed: complete public article text and returned platform/FAQ sections, 2026-11-05.
-Perks depend on paid status, region, availability and first-time partner eligibility. Redeem on desktop, not iOS; unique codes are single-use and for subscriber. Trial members become eligible after first payment. Partner subscription renewals are separate from LinkedIn. Offer examples on review date: Headspace/Headway four months, Granola six, Notion three, Founderscard year in US/UK/Canada, NordVPN three, US LegalZoom discount, Lovable credits. Check actual account eligibility; never promise Sales Navigator universally includes all Premium perks.
+Review: full article; rechecked 2026-12-26.
+Perks for paying Premium subscribers, Premium Company Page included, in select regions; limited-time or while supplies last, with partner-set restrictions. Redeem on desktop, not iOS, whatever the purchase channel. Redemption instructions arrive by email after subscribing (LinkedIn marketing emails must be enabled); trial members qualify only after the first paid charge. Codes are single-use, for the primary account holder, first-time partner users only; several partner perks can be redeemed. Partner subscriptions renew on their own terms after the free period. Offers at recheck: Headspace and Headway Premium four months; HubSpot Starter three (select countries); Granola Business six; Notion Business three; FoundersCard one year (US/UK/Canada); NordVPN Basic three; LegalZoom 25% off (US only); YouTube Premium Lite three months (long country list). Lovable credits no longer listed. Per-partner support contacts provided. Check actual account eligibility; never promise Sales Navigator universally includes all Premium perks.
 
 <a id="a9360086"></a>
 ## a9360086 — Product-admin license purchases
@@ -315,8 +336,8 @@ Settings > Subscriptions & payments > Upgrade, explore current plans and complet
 <a id="a1337140"></a>
 ## a1337140 — Refund policy
 Source: https://www.linkedin.com/help/sales-navigator/answer/a1337140
-Reviewed: full article; no collapsed sections or tabs.
-The vendor describes possible Premium refunds within seven days of charge without Premium usage; prior refunds can affect eligibility. Apple handles iOS refunds. Delivered pay-per-action services are nonrefundable. Jurisdiction-specific consumer rules can differ (including Brazil, EU, Denmark, Netherlands, Germany, India and SEPA). Verify the current policy, purchase channel and applicable jurisdiction; do not promise eligibility or treat this reference as legal advice. Cancellation and refund requests are separate actions.
+Review: full article; rechecked 2026-12-26.
+Premium-type subscriptions (Career, Business, All-in-One, Company Page, Learning, Recruiter Lite, Sales Navigator) may be refundable within 7 days of the charge if Premium was not used; prior refunds can affect eligibility; request through the refund form. After cancellation features, InMail included, last to cycle end. iOS-app purchases: refunds only via Apple. Delivered pay-per-action charges (Ads, Sponsored Jobs and similar) are nonrefundable. Consumer (non-business) rules by jurisdiction: Brazil full refund within 7 days of charge; Denmark/Netherlands cancellation on one month's notice with prorated refund of the remainder; EU full refund within 14 days of subscription start (a free trial's first day starts the clock, so the window may yield nothing); Germany one month's notice plus prorated remainder, excluding an annual plan's first year; India with withholding tax, request within 180 days of start; SEPA direct debit refunds claimed from the bank within eight weeks of debit. Verify current policy, channel and jurisdiction; do not promise eligibility or treat this as legal advice. Cancellation and refund requests are separate actions.
 
 <a id="a1565162"></a>
 ## a1565162 — Restore a cancellation before expiry

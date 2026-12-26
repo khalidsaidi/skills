@@ -1,14 +1,27 @@
 # Source status and conflict resolution
 
-Review date: 2026-11-05. Use this file when sources conflict, a feature is absent, or a user asks about completeness. Article notes are original paraphrases with links, not a verbatim documentation archive.
+Review date: 2026-11-05; rechecked 2026-12-26. Use this file when sources conflict, a feature is absent, or a user asks about completeness. Article notes are original paraphrases with links, not a verbatim documentation archive.
 
 ## Contents
 
+- Recheck 2026-12-26
 - Current feature changes
 - Resolved document links
 - Retired or unavailable material
 - Source precedence
 - Inventory boundaries
+
+## Recheck 2026-12-26
+
+Every article was fetched again and compared with its note; coverage.json now records a content hash per article so the next check can find changes exactly.
+
+- **Admin Center access and licenses:** only full admins and billing admins can open Admin Center, from the profile-picture menu. Every sent license invitation now uses an assignment even if never accepted, and assignments can't be reversed (a193618, a108077, a108110, a106094, a186605).
+- **Billing:** refund windows by jurisdiction (a1337140), payment-method country rules (a1340105), contract name changes (a138006), billing management (a1466287), Premium partner benefits (a1672649). New: contract billing information (a1488137), closing a billing account (a6813385), the Bulgaria euro change (a9616063).
+- **CRM:** the CRM hub (a8037044) now has full Salesforce and Microsoft Dynamics 365 guide sets. New Dynamics guides: a16679281, a16646972, a16680410, a16682452, a16679465; custom field mapping a530911. Reconnecting after inactivity moved to the user's own CRM settings (a10975094).
+- **Search filters:** a1452817 rewritten with every lead and account filter, including Executive TeamLink.
+- **Microsoft 365:** from 2026-12-17 the LinkedIn People Card no longer appears in Microsoft 365 profile cards; linked accounts stay connected (a106050).
+- **Removed:** a102030, a182193 and a6866506 return 404; their notes are historical, with current guidance in a16260001 and a16656004.
+- **No longer linked from a topic index, still live:** a102021, a1447279, a719066, a7442455, a7443462.
 
 ## Current feature changes
 
