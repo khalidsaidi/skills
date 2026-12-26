@@ -15,7 +15,7 @@ The user runs Sales Navigator. You plan the searches, compare what the user shar
 
 ## Source basis and boundaries
 
-Product behavior below is grounded in LinkedIn's official help. Sources were checked on 2026-11-05; tell the user to verify changing behavior against current documentation. Read the matching bundled article note for exceptions.
+Product behavior below is grounded in LinkedIn's official help. Sources were checked on 2026-12-26; tell the user to verify changing behavior against current documentation. Read the matching bundled article note for exceptions.
 
 | Documented capability | Official source | What it means for the plan |
 | --- | --- | --- |

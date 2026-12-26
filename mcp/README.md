@@ -20,4 +20,13 @@ npm test
 
 `npm run notes` builds `lib/notes.json` from the skill's notes. Run it before deploying.
 
+## Recheck the notes against LinkedIn
+
+```bash
+python3 -I scripts/fetch_articles.py ../skills/linkedin-sales-navigator/references/source-index.txt /tmp/sn
+python3 -I scripts/fetch_topics.py ../skills/linkedin-sales-navigator/references/coverage.json /tmp/sn/topics.json
+```
+
+`fetch_articles.py` saves each article's text and writes `meta.jsonl` with a `sha256` per article. An article changed if its hash differs from `content_sha256` in `coverage.json`. `fetch_topics.py` lists articles added to or removed from the topic indexes. Rewrite the affected notes as paraphrases, then update `source-index.txt`, `coverage.json` and the review dates.
+
 See the [privacy policy](PRIVACY.md).

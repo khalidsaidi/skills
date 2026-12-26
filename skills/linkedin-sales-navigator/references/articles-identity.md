@@ -1,6 +1,6 @@
 # Identity article references
 
-Reviewed 2026-11-05. Notes are paraphrases. Verify current availability and procedures before acting. Review status distinguishes complete article text from supplementary media.
+Reviewed 2026-11-05; rechecked 2026-12-26. Notes are paraphrases. Verify current availability and procedures before acting. Review status distinguishes complete article text from supplementary media.
 
 ## Contents
 
@@ -52,8 +52,8 @@ LinkedIn Settings & Privacy → Sign in & security → Two-factor authentication
 <a id="a10221077"></a>
 ## a10221077 — Connecting LinkedIn and Sales Navigator accounts
 Source: https://www.linkedin.com/help/sales-navigator/answer/a10221077
-Reviewed: full article; no collapsed sections or tabs.
-Activation must link a LinkedIn account. Use the existing professional profile with the relevant network; LinkedIn allows one personal account. A gradual activation experiment can recommend a more established profile but allows continuation. The linked identity determines messages, recommendations and network paths. Employer admins can receive usage data; users can opt out of LinkedIn.com activity reporting. Contact support to change the linked account.
+Review: full article; rechecked 2026-12-26.
+Activation must link a LinkedIn account. Use the existing professional profile with the relevant network; LinkedIn allows one personal account. A gradual activation experiment can recommend a more established profile but allows continuation. The linked identity determines messages, recommendations and network paths. Employer admins can receive usage data; users can opt out of LinkedIn.com activity reporting. Contact support to change the linked account. With the same account linked, Advanced and Advanced Plus also show TeamLink warm paths through teammates' 1st-degree connections and extra account insights on company Pages.
 
 <a id="a528092"></a>
 ## a528092 — EDI and SSO privacy overview
@@ -100,8 +100,8 @@ Google OAuth2/OpenID Connect can act as IdP instead of SAML. Hosted company doma
 <a id="a1342692"></a>
 ## a1342692 — Identity verification for account recovery
 Source: https://www.linkedin.com/help/sales-navigator/answer/a1342692
-Reviewed: complete public article text, including all returned FAQ and platform sections, 2026-11-05.
-Follow official recovery prompts; Persona may require valid government ID and selfie via smartphone. LinkedIn receives consented verification result, name, birth year, locality, ID type/issuer and redacted portrait/name image, not biometric data or ID number/dates. Vendor says recovery data generally deleted within 14 days, with nonidentifying fraud data potentially retained. Canada/EU/UK alternative: notarized affidavit attached to support case. User must complete identity, camera and consent steps personally. Review covered full text; examples describe clear, valid, unobstructed ID, not verification bypass.
+Review: full article; rechecked 2026-12-26.
+Follow official recovery prompts; Persona may require valid government ID and selfie via smartphone. Started on desktop: scan the on-screen QR code with a phone to continue; started on mobile: no QR step. Accepted IDs vary by country; library and school cards don't qualify. LinkedIn receives consented verification result, name, birth year, locality, ID type/issuer and redacted portrait/name image, not biometric data or ID number/dates. Vendor says recovery data generally deleted within 14 days, with nonidentifying fraud data potentially retained. Canada/EU/UK alternative: notarized affidavit attached to support case. User must complete identity, camera and consent steps personally. Review covered full text; examples describe clear, valid, unobstructed ID, not verification bypass.
 
 <a id="a1504599"></a>
 ## a1504599 — License activation troubleshooting

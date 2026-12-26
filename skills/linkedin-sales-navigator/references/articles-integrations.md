@@ -1,6 +1,6 @@
 # Integrations article references
 
-Reviewed 2026-11-05. Notes are paraphrases. Verify current availability and procedures before acting. Review status distinguishes complete article text from supplementary media.
+Reviewed 2026-11-05; rechecked 2026-12-26. Notes are paraphrases. Verify current availability and procedures before acting. Review status distinguishes complete article text from supplementary media.
 
 ## Contents
 
@@ -35,8 +35,8 @@ Reviewed 2026-11-05. Notes are paraphrases. Verify current availability and proc
 <a id="a106050"></a>
 ## a106050 — Connect LinkedIn and Office365
 Source: https://www.linkedin.com/help/sales-navigator/answer/a106050
-Reviewed: full article and both sections.
-Outlook web contact card → LinkedIn → choose/verify profile match. Connecting LinkedIn to Microsoft and Microsoft to LinkedIn are distinct data-sharing consent steps. Sales Navigator section shows profile, Save Lead, highlights, TeamLink. Multiple dashboards: connection attaches to most recently used dashboard. Article says all three plans for Office profile cards; distinguish this from third-party SNAP display restriction and verify actual entitlement.
+Review: full article; rechecked 2026-12-26.
+Microsoft 365 profile card integration puts a lead's LinkedIn profile and Sales Navigator details inside Microsoft tools, avoiding app switching. Available on Core, Advanced and Advanced Plus; distinguish this from third-party SNAP display restrictions and verify actual entitlement. Multiple dashboards: integration and connections attach to the dashboard last signed in with. Retirement: from 17 Dec 2026 the LinkedIn People Card no longer appears in Microsoft 365 profile cards (attributed to an underlying service issue); other profile card features continue. This does not disconnect linked LinkedIn and Microsoft accounts; disconnecting and data management follow a separate article. The current page no longer gives contact-card steps, the two-way consent steps or Sales Navigator section contents; do not tell users to expect the People Card.
 
 <a id="a107092"></a>
 ## a107092 — Download mobile app

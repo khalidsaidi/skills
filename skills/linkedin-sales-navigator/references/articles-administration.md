@@ -1,6 +1,6 @@
 # Administration article references
 
-Reviewed 2026-11-05. Notes are paraphrases. Verify current availability and procedures before acting. Review status distinguishes complete article text from supplementary media.
+Reviewed 2026-11-05; rechecked 2026-12-26. Notes are paraphrases. Verify current availability and procedures before acting. Review status distinguishes complete article text from supplementary media.
 
 ## Contents
 
@@ -27,6 +27,7 @@ Reviewed 2026-11-05. Notes are paraphrases. Verify current availability and proc
 - [a105139 — Older ROI FAQ](#a105139)
 - [a102028 — Online Advanced license quantities](#a102028)
 - [a108110 — Open Admin Center](#a108110)
+- [a16661778 — Product-admin purchase permissions](#a16661778)
 - [a408026 — Remove groups](#a408026)
 - [a186744 — Remove users](#a186744)
 - [a8340043 — Representative-only usage metrics](#a8340043)
@@ -75,14 +76,14 @@ Supplementary media: image URLs returned HTTP 403; do not claim visual review.
 <a id="a106094"></a>
 ## a106094 — Admin permissions
 Source: https://www.linkedin.com/help/sales-navigator/answer/a106094
-Reviewed: full article and all four expanded methods.
-Desktop Admin Center supports User (seller), Sub admin (reporting), Full admin. Queue, quick Manage license & permission, Admins → More → Manage permissions, or CSV are alternatives. No License creates admin-only roles. CSV Permissions: Admin, Reporting, blank for no admin grant; inspect current template semantics. Other admins can restore accidentally removed privileges; sole-admin lockout requires support. Online purchaser admin cannot simply be removed; replacement may require a new subscription/data transfer. Treat permission expansion as security-sensitive, not an incidental edit.
+Review: full article; rechecked 2026-12-26.
+Desktop only; no admin functions in the mobile app. Levels: User (Sales Navigator only), Sub admin (reporting only), Full admin. Methods: Users queue → Manage Permissions; quick actions Manage license & permission (shows an access summary); Admins tab → More → Manage permissions; CSV. CSV route: Users → Manage users via CSV → download all or filtered users with chosen fields, then retrieve from Past downloads; set Permissions to Admin (full), Reporting (sub admin) or blank (no admin grant); optional groups (overrides memberships), add_to_groups, remove_from_groups; reupload via Add new users → Add users by CSV, applied automatically. Admin count is capped only by available activated licenses. Filter by permission with the Users page User details column. Admin-only seat: revoke the license of an existing user, or choose it when adding a new user. Other admins can restore accidentally removed privileges; sole-admin lockout requires support. Online purchaser admin cannot be removed; replacing them means a new subscription plus data transfer. Treat permission expansion as security-sensitive, not an incidental edit.
 
 <a id="a108077"></a>
 ## a108077 — Admin permissions matrix
 Source: https://www.linkedin.com/help/sales-navigator/answer/a108077
-Review: full article and table; image repeats matrix.
-Full admin without seller license can manage users/groups/settings and reports; seller functionality still needs license. Subadmin without license can view reporting; with license can also use SalesNav. User requires license. Billing administration/additional-seat purchase requires appropriate billing permissions, not automatic for every product admin.
+Review: full article; rechecked 2026-12-26.
+Three types: Full admin, Sub admin, User. First admin set at account creation; existing admins add or remove others. Full admin without license: usage reports, billing/users/licenses/permissions, groups, IT settings; with license also Sales Navigator. Sub admin without license: usage reports only; with license also Sales Navigator. User requires a license. Admin Center opens only for full admins and billing-permission holders; sub admins lacking a billing role cannot enter it and must ask an admin. Contract licenses are added by an admin with billing permissions; product-admin purchasing depends on a separate billing-admin setting (a16661778).
 
 <a id="a108015"></a>
 ## a108015 — Admin settings
@@ -143,14 +144,14 @@ Admin → Usage Reporting → Export CSV; set date range, groups/users, include 
 <a id="a186605"></a>
 ## a186605 — Manage group membership
 Source: https://www.linkedin.com/help/sales-navigator/answer/a186605
-Reviewed: full article, all four expanded methods.
-Desktop Admin Center Users queue/quick actions → Manage Groups; Groups tab Add members or remove individual. For over2,000 users use CSV or smaller groups. CSV groups is complete replacement and removes omitted memberships; add_to_groups/remove_from_groups are incremental alternatives. Upload applies automatically, so preview intended changes first.
+Review: full article; rechecked 2026-12-26.
+Desktop only. Methods: Users queue → Manage Groups (add or remove selected users, choose groups) → Save; Users tab checkboxes → Manage groups quick action; Groups tab → group → Add members (search name/email → Confirm), or member More → View Group → More → Remove from this group; CSV. CSV: Manage users via CSV → download all or filtered users, retrieve from Past downloads; add groups (full replacement, omitted groups removed), add_to_groups or remove_from_groups (incremental); naming an unknown group creates it; upload via Add new users → Add users by CSV. Changes apply automatically, so preview first. Over 2,000 users: use CSV or segment into smaller groups.
 
 <a id="a193618"></a>
 ## a193618 — Manage licenses
 Source: https://www.linkedin.com/help/sales-navigator/answer/a193618
-Reviewed: full article and six expanded sections.
-Advanced/Plus admins use queue, quick actions, Users More, enterprise Licenses or exported CSV. License and permission are separate. No License preserves user membership; user removal is distinct. Reassignment limits depend on purchased capacity and reset first of month; UI displays remaining allowance. Reversing assignment requires available license and may transfer original/current assignee data back; examine data implications before action. Billing admins can purchase capacity separately.
+Review: full article; rechecked 2026-12-26.
+Advanced/Plus admins, desktop only. Methods: user queue → Manage Licenses; quick actions Manage license & permission; Users tab user More → Manage license and permission (picking a search suggestion directly may open the enterprise profile instead); enterprise profile Licenses tab → Manage license; CSV downloaded via Past downloads, edited and reuploaded, applied automatically. Options by plan: Advanced, Advanced Plus, TeamLink Extend or No License (use for admin-only roles); permission is chosen alongside but is separate. No License does not remove the user; removal only via quick actions. Assignments are capped by a limit tied to available licenses that resets on the first of each calendar month; every sent invitation counts even if never activated, and neither the assignment nor the count can be reversed. Admin Center warns as the limit nears. Earlier wording about reversing assignments and moving data back is gone. Billing admins add capacity separately.
 
 <a id="a124415"></a>
 ## a124415 — Metric definitions
@@ -174,8 +175,14 @@ Only original purchaser admin: Admin Center → Purchases → Active subscriptio
 <a id="a108110"></a>
 ## a108110 — Open Admin Center
 Source: https://www.linkedin.com/help/sales-navigator/answer/a108110
-Review: full article.
-Advanced/Plus admin: SalesNav > Admin > AdminCenter. User/license management depends on admin role, not merely possession of a subscription.
+Review: full article; rechecked 2026-12-26.
+User and license management is for Advanced/Advanced Plus admins. Entry: Sales Navigator profile-picture dropdown → Admin Center, visible only to admin roles; subtitle reads Users and licenses for product admins, Billing and contracts for billing admins. Opens in a new tab at Contracts and payments (billing), User & license management (product) or Overview (both). Sub admins without a billing role have no access; ask an account admin. Capability depends on role, not merely possession of a subscription.
+
+<a id="a16661778"></a>
+## a16661778 — Product-admin purchase permissions
+Source: https://www.linkedin.com/help/sales-navigator/answer/a16661778
+Review: full article; added 2026-12-26.
+Billing admins decide whether product admins may make self-serve purchases for their assigned dashboards: Admin Center → Overview → Purchasing permissions → Allow product admins to make purchases toggle. On by default for select Talent and Sales Solutions plans. For Sales Solutions, product admin means Full admin. Account-wide only, no per-admin choice; usually effective within an hour. Billing admins can always purchase; switching off does not affect past purchases; admins holding both roles keep purchasing. Only billing admins see or change the setting, and any of them can change it. Section missing: no billing permission, or self-serve purchasing not offered to the account (select customers only). Questions go to Billing support.
 
 <a id="a408026"></a>
 ## a408026 — Remove groups

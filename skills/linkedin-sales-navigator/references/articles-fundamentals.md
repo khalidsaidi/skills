@@ -1,6 +1,6 @@
 # Fundamentals article references
 
-Reviewed 2026-11-05. Notes are paraphrases. Verify current availability and procedures before acting. Review status distinguishes complete article text from supplementary media.
+Reviewed 2026-11-05; rechecked 2026-12-26. Notes are paraphrases. Verify current availability and procedures before acting. Review status distinguishes complete article text from supplementary media.
 
 ## Contents
 
@@ -82,8 +82,8 @@ Licensed users/admins access Help → Community, with separate community sign-in
 <a id="a597195"></a>
 ## a597195 — Core webinars
 Source: https://www.linkedin.com/help/sales-navigator/answer/a597195
-Review: full article.
-Links to Core strategy video, beginner guide, seven-habits recording and further training. These are optional training media, not unseen instructions embedded in article text. Do not claim videos watched merely from reading this landing page.
+Review: full article; rechecked 2026-12-26.
+Two on-demand recordings: a beginner's getting-started session (best practices, key-feature demo, Premium benefits bundled with Core) and a next-steps "7 habits" session (feature demo, Premium tools, seven tips). The earlier Core strategy video is no longer listed. Further links: Core overview, tips/training, live quarterly update and office-hour webinars, benefit webinars, plus Recruiter Lite and Premium Career/Business webinars. These are optional training media, not unseen instructions embedded in article text. Do not claim videos watched merely from reading this landing page.
 
 <a id="a9394055"></a>
 ## a9394055 — Customer Communities
@@ -112,8 +112,8 @@ Main index links product basics, seller workflows, account settings, administrat
 <a id="a545596"></a>
 ## a545596 — Free versus Premium
 Source: https://www.linkedin.com/help/sales-navigator/answer/a545596
-Reviewed: full comparison table and article; no collapsed sections or tabs.
-Basic LinkedIn covers connections, recommendations, profile search, receiving InMail and three saved searches. Premium subscriptions serve different needs: Career, Business, All-in-One, Sales Navigator, Recruiter Lite, Learning and Company Page. The comparison assigns Core 50 InMail credits, advanced search, lists, recommendations and alerts, plus several Premium benefits. It lists 365 days of profile-view insights, conflicting with the older glossary's 90-day description: use the current dedicated feature page/account. Purchase belongs to the account owner. Do not apply free LinkedIn's saved-search limit to Sales Navigator.
+Review: full comparison table and article; rechecked 2026-12-26.
+Basic LinkedIn covers reconnecting, giving/requesting recommendations, profile search/viewing, unlimited InMail receipt and three saved searches with weekly alerts. Premium may offer a one-month free trial to eligible members. Premium subscriptions serve different needs: Career, Business, All-in-One, Sales Navigator, Recruiter Lite, Learning and Company Page. Advanced Plus cannot be bought online; only through a LinkedIn sales rep. LinkedIn Learning has no individual plan or single-course purchases; Premium Career is the nearest equivalent. Premium DACH Essentials persists in some regions but can no longer be bought. The comparison gives Core and Advanced 50 InMail credits (Advanced per user), with Sales Navigator interface, custom lead/account lists, lead recommendations/saved leads, real-time alerts and advanced search, plus shared Premium benefits (private browsing, profile viewers, writing assistance). Upgrade via Switch plans in Premium account settings. It lists 365 days of profile-view insights, conflicting with the older glossary's 90-day description: use the current dedicated feature page/account. Purchase belongs to the account owner. Do not apply free LinkedIn's saved-search limit to Sales Navigator.
 
 <a id="a122541"></a>
 ## a122541 — Glossary
